@@ -92,11 +92,13 @@
 
 @section Scripts {
     <script>
-        // Automatyczne odswiezanie kafelkow co 10 s (bez przeladowania calej strony)
+        // Automatyczne odswiezanie kafelkow co 1 s (bez przeladowania calej strony)
         (function () {
-            var intervalMs = 10000;
+            var intervalMs = 1000;
+            var busy = false; // nie wysylaj nowego zapytania, dopoki poprzednie trwa
             function refreshTiles() {
-                if (document.hidden) return; // karta w tle - nie odpytuj
+                if (document.hidden || busy) return; // karta w tle - nie odpytuj
+                busy = true;
                 fetch(window.location.href, { credentials: 'same-origin', cache: 'no-store' })
                     .then(function (r) {
                         if (!r.ok || r.redirected) throw new Error('skip'); // np. wygasla sesja -> strona logowania
@@ -108,7 +110,8 @@
                         var current = document.querySelector('.tilegrid');
                         if (fresh && current) current.innerHTML = fresh.innerHTML;
                     })
-                    .catch(function () { /* blad sieci - sprobuj przy nastepnym cyklu */ });
+                    .catch(function () { /* blad sieci - sprobuj przy nastepnym cyklu */ })
+                    .then(function () { busy = false; });
             }
             setInterval(refreshTiles, intervalMs);
             document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshTiles(); });
