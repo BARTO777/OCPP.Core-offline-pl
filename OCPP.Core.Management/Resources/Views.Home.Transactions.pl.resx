@@ -133,19 +133,19 @@
     <value>Pobierz jako XLSX</value>
   </data>
   <data name="StartMeter" xml:space="preserve">
-    <value>Licznik start</value>
+    <value>Licznik początkowy</value>
   </data>
   <data name="StartTag" xml:space="preserve">
-    <value>Karta start</value>
+    <value>Karta rozpoczęcia</value>
   </data>
   <data name="StartTime" xml:space="preserve">
     <value>Start</value>
   </data>
   <data name="StopMeter" xml:space="preserve">
-    <value>Licznik stop</value>
+    <value>Licznik końcowy</value>
   </data>
   <data name="StopTag" xml:space="preserve">
-    <value>Karta stop</value>
+    <value>Karta zakończenia</value>
   </data>
   <data name="StopTime" xml:space="preserve">
     <value>Stop</value>

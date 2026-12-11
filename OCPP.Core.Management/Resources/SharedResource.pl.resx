@@ -436,7 +436,7 @@
     <value>Komunikat stacji ładowania: {0} = {1}</value>
   </data>
   <data name="Event_StationEventCleared" xml:space="preserve">
-    <value>usunięto</value>
+    <value>ustąpiło</value>
   </data>
   <data name="Event_FunctionNotSupported" xml:space="preserve">
     <value>Funkcja nieobsługiwana przez serwer: {0} (odpowiedź: {1})</value>

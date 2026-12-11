@@ -160,25 +160,25 @@
     <value>Transakcje</value>
   </data>
   <data name="StartMeter" xml:space="preserve">
-    <value>Licznik start</value>
+    <value>Licznik początkowy</value>
   </data>
   <data name="StartTag" xml:space="preserve">
-    <value>Karta start</value>
+    <value>Karta rozpoczęcia</value>
   </data>
   <data name="StartTagID" xml:space="preserve">
-    <value>ID karty start</value>
+    <value>ID karty rozpoczęcia</value>
   </data>
   <data name="StartTime" xml:space="preserve">
     <value>Start</value>
   </data>
   <data name="StopMeter" xml:space="preserve">
-    <value>Licznik stop</value>
+    <value>Licznik końcowy</value>
   </data>
   <data name="StopTag" xml:space="preserve">
-    <value>Karta stop</value>
+    <value>Karta zakończenia</value>
   </data>
   <data name="StopTagID" xml:space="preserve">
-    <value>ID karty stop</value>
+    <value>ID karty zakończenia</value>
   </data>
   <data name="StopTime" xml:space="preserve">
     <value>Stop</value>
