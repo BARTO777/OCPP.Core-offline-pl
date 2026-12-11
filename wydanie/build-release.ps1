@@ -31,9 +31,11 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 if (Test-Path $zip)   { Remove-Item $zip -Force }
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
 
-# Uruchamia polecenie dotnet; przy bledzie ponawia (do 3 prob).
-# Na czystym komputerze (np. GitHub Actions) pierwsze pobieranie pakietow NuGet
-# potrafi sporadycznie zakonczyc sie bledem NU1201 - kolejna proba juz przechodzi.
+# MSBuild traktuje zmienne srodowiskowe jak wlasciwosci projektu: zmienna VERSION
+# (np. "v1.9.0-pl.1") nadpisalaby wersje projektow i przerwala restore (blad NU1201/MSB4181).
+Remove-Item Env:VERSION -ErrorAction SilentlyContinue
+
+# Uruchamia polecenie dotnet; przy bledzie (np. chwilowy problem z siecia) ponawia do 3 razy.
 function Invoke-Dotnet([string]$Title, [string[]]$Arguments) {
     for ($try = 1; $try -le 3; $try++) {
         Write-Host "=== $Title (proba $try) ==="
@@ -44,6 +46,8 @@ function Invoke-Dotnet([string]$Title, [string[]]$Arguments) {
     }
     throw "$Title zakonczone bledem po 3 probach"
 }
+
+Write-Host "=== dotnet SDK: $(dotnet --version) ==="
 
 # Najpierw pobranie pakietow dla bibliotek, po kolei (nie rownolegle)
 foreach ($lib in "OCPP.Core.Server.Extensions", "OCPP.Core.Database") {

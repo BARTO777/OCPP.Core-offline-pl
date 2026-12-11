@@ -24,42 +24,53 @@ jobs:
   release:
     runs-on: windows-latest
     env:
-      VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
     steps:
       - name: Sprawdzenie numeru wersji
         shell: pwsh
         run: |
-          if ($env:VERSION -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+-pl\.[0-9]+$') {
-            throw "Niepoprawny numer wersji '$env:VERSION' (oczekiwany format: v1.9.0-pl.1)"
+          if ($env:RELEASE_TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+-pl\.[0-9]+$') {
+            throw "Niepoprawny numer wersji '$env:RELEASE_TAG' (oczekiwany format: v1.9.0-pl.1)"
           }
 
       - name: Pobranie kodu
         uses: actions/checkout@v5
 
       - name: Instalacja .NET 10 SDK
+        id: dotnet
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "10.0.x"
 
+      # Obraz windows-latest ma tez nowsze SDK (np. .NET 11), a dotnet bez global.json
+      # wybiera najnowsze. Plik global.json (tylko na czas budowania) wymusza SDK 10.
+      - name: Wymuszenie SDK .NET 10 (global.json)
+        shell: pwsh
+        run: |
+          $v = "${{ steps.dotnet.outputs.dotnet-version }}"
+          '{ "sdk": { "version": "' + $v + '", "rollForward": "latestPatch" } }' | Set-Content global.json -Encoding ascii
+          Get-Content global.json
+          dotnet --version
+
       - name: Budowanie paczki
         shell: pwsh
-        run: ./wydanie/build-release.ps1 -Version $env:VERSION -Runtime win-x64 -OutDir artifacts
+        run: ./wydanie/build-release.ps1 -Version $env:RELEASE_TAG -Runtime win-x64 -OutDir artifacts
 
       - name: Utworzenie wydania (Release)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $zip = "artifacts/OCPP.Core-offline-pl-$($env:VERSION)-win-x64.zip"
-          gh release view $env:VERSION --repo "${{ github.repository }}" *> $null
+          $zip = "artifacts/OCPP.Core-offline-pl-$($env:RELEASE_TAG)-win-x64.zip"
+          gh release view $env:RELEASE_TAG --repo "${{ github.repository }}" *> $null
           if ($LASTEXITCODE -eq 0) {
             # Wydanie juz istnieje (np. utworzone recznie) - podmiana plikow
-            gh release upload $env:VERSION $zip "$zip.sha256" --clobber --repo "${{ github.repository }}"
+            gh release upload $env:RELEASE_TAG $zip "$zip.sha256" --clobber --repo "${{ github.repository }}"
           } else {
-            gh release create $env:VERSION $zip "$zip.sha256" `
+            gh release create $env:RELEASE_TAG $zip "$zip.sha256" `
               --repo "${{ github.repository }}" `
               --target "${{ github.sha }}" `
-              --title "OCPP.Core offline-pl $($env:VERSION)" `
+              --title "OCPP.Core offline-pl $($env:RELEASE_TAG)" `
               --notes-file wydanie/OPIS-WYDANIA.md
           }
           if ($LASTEXITCODE -ne 0) { throw "gh release zakonczone bledem ($LASTEXITCODE)" }
