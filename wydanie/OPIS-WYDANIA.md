@@ -6,7 +6,8 @@ OCPP.Core prepared for networks **without internet access** (e.g. isolated OT ne
 - the management UI works offline: Bootstrap, datepicker and Font Awesome are included locally instead of loaded from a CDN,
 - the overview tiles refresh automatically,
 - fixed OCPP 1.6 simulator with two connectors,
-- Polish translation of the management UI (the language follows the browser: English, German or Polish).
+- Polish translation of the management UI (the language follows the browser: English, German or Polish),
+- ready-to-run Windows package: the .NET 10 runtime is included (self-contained, nothing to install) and the SQLite connection is already activated in `appsettings.json`.
 
 ### Download
 **`OCPP.Core.<version>.Offline.win-x64.SelfContained.zip`** – ready-to-run package for Windows 64-bit:
@@ -36,7 +37,8 @@ OCPP.Core przygotowany do pracy **bez dostępu do internetu** (np. izolowana sie
 - panel działa bez internetu: Bootstrap, datepicker i Font Awesome są lokalnie zamiast z CDN,
 - automatyczne odświeżanie kafelków na stronie przeglądu,
 - poprawiony symulator OCPP 1.6 z dwoma złączami,
-- polskie tłumaczenie panelu (język wybierany według przeglądarki: polski, angielski lub niemiecki).
+- polskie tłumaczenie panelu (język wybierany według przeglądarki: polski, angielski lub niemiecki),
+- gotowa paczka dla Windows: wbudowane środowisko .NET 10 (self-contained, nic nie trzeba instalować) i połączenie z SQLite już włączone w `appsettings.json`.
 
 ### Co pobrać
 **`OCPP.Core.<wersja>.Offline.win-x64.SelfContained.zip`** – gotowa paczka dla Windows 64-bit:

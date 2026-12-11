@@ -8,6 +8,7 @@ Branch `offline-pl` is [OCPP.Core](https://github.com/dallmann-consulting/OCPP.C
 2. **Polish UI** – `Resources/*.pl.resx` (all 455 texts), `pl` added to the supported cultures in `Startup.cs` (the UI language follows the browser), Polish datepicker locale.
 3. **Auto-refreshing overview** – the tiles on the start page are refreshed every 10 s without reloading the page (`Views/Home/Index.cshtml`, variable `intervalMs`); paused while the browser tab is hidden.
 4. **Simulator fixes** – `Simulators/simple simulator1.6_multi_connector.html`: meter start/stop from the input field, stopping a transaction answered with `Invalid`, RemoteStopTransaction and MeterValues with the right transaction ID.
+5. **Ready-to-run Windows release** – the release packages include the .NET 10 runtime (self-contained, no .NET installation needed on the target computer) and have the SQLite connection already activated in `appsettings.json` of both programs (script `wydanie/build-release.ps1`, source code unchanged).
 
 The OCPP server (OCPP.Core.Server) is unchanged.
 
@@ -32,6 +33,7 @@ Gałąź `offline-pl` to OCPP.Core ze zmianami:
 2. **Polski interfejs** – pliki `Resources/*.pl.resx`; język panelu wynika z ustawień przeglądarki.
 3. **Odświeżanie przeglądu** – kafelki odświeżają się co 10 s bez przeładowania strony (`Views/Home/Index.cshtml`, zmienna `intervalMs`).
 4. **Poprawki symulatora** OCPP 1.6 z dwoma złączami.
+5. **Gotowa paczka dla Windows** – wydania zawierają wbudowane środowisko .NET 10 (self-contained, na komputerze docelowym nie trzeba instalować .NET) i mają już włączone połączenie z SQLite w `appsettings.json` obu programów (skrypt `wydanie/build-release.ps1`, kod źródłowy bez zmian).
 
 **Pobieranie:** gotowe paczki dla Windows (z wbudowanym .NET, bez instalacji) są na stronie [Releases](https://github.com/BARTO777/OCPP.Core-offline-pl/releases), z tagami `V<wersja oryginału>-PL.<n>`, np. `V1.9.0-PL.1`. Buduje je workflow GitHub Actions (Actions → „Wydanie offline-pl” → Run workflow); tę samą paczkę można zbudować lokalnie: `.\wydanie\build-release.ps1 -Version V1.9.0-PL.1`.
 
