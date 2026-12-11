@@ -210,4 +210,10 @@
   <data name="TitleEvents" xml:space="preserve">
     <value>Zdarzenia</value>
   </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="FieldMaxLength" xml:space="preserve">
+    <value>Maks. {0} znaków</value>
+  </data>
 </root>

@@ -174,4 +174,13 @@
   <data name="ChargerInvalidAnswer" xml:space="preserve">
     <value>Nie udało się przetworzyć odpowiedzi stacji ładowania.</value>
   </data>
+  <data name="StopTransactionAccepted" xml:space="preserve">
+    <value>Stacja ładowania potwierdziła żądanie.</value>
+  </data>
+  <data name="StopTransactionRejected" xml:space="preserve">
+    <value>Stacja ładowania odrzuciła żądanie.</value>
+  </data>
+  <data name="StopTransactionError" xml:space="preserve">
+    <value>Wystąpił błąd.</value>
+  </data>
 </root>
