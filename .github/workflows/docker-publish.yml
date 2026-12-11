@@ -10,6 +10,8 @@ env:
 
 jobs:
   build-and-push:
+    # offline-pl: obraz Docker publikuje tylko oryginalne repozytorium autora
+    if: github.repository == 'dallmann-consulting/OCPP.Core'
     runs-on: ubuntu-latest
     permissions:
       contents: read

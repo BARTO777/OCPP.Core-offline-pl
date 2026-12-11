@@ -1,0 +1,65 @@
+# Wydanie offline-pl: buduje paczke ZIP dla Windows (Server + Management + SQLite)
+# i publikuje ja jako GitHub Release.
+#
+# Dwa sposoby uruchomienia:
+#  1. Na GitHubie: zakladka Actions -> "Wydanie offline-pl" -> "Run workflow",
+#     wpisac numer wersji (np. v1.9.0-pl.1). Workflow sam utworzy tag i Release.
+#  2. Wypchniecie tagu z komputera:  git tag v1.9.0-pl.1 ; git push origin v1.9.0-pl.1
+name: Wydanie offline-pl
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numer wersji = nazwa tagu, np. v1.9.0-pl.1"
+        required: true
+  push:
+    tags:
+      - "v*-pl.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+    steps:
+      - name: Sprawdzenie numeru wersji
+        shell: pwsh
+        run: |
+          if ($env:VERSION -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+-pl\.[0-9]+$') {
+            throw "Niepoprawny numer wersji '$env:VERSION' (oczekiwany format: v1.9.0-pl.1)"
+          }
+
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Instalacja .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Budowanie paczki
+        shell: pwsh
+        run: ./wydanie/build-release.ps1 -Version $env:VERSION -Runtime win-x64 -OutDir artifacts
+
+      - name: Utworzenie wydania (Release)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = "artifacts/OCPP.Core-offline-pl-$($env:VERSION)-win-x64.zip"
+          gh release view $env:VERSION --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            # Wydanie juz istnieje (np. utworzone recznie) - podmiana plikow
+            gh release upload $env:VERSION $zip "$zip.sha256" --clobber --repo "${{ github.repository }}"
+          } else {
+            gh release create $env:VERSION $zip "$zip.sha256" `
+              --repo "${{ github.repository }}" `
+              --target "${{ github.sha }}" `
+              --title "OCPP.Core offline-pl $($env:VERSION)" `
+              --notes-file wydanie/OPIS-WYDANIA.md
+          }
+          if ($LASTEXITCODE -ne 0) { throw "gh release zakonczone bledem ($LASTEXITCODE)" }
