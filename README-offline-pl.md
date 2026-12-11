@@ -4,8 +4,8 @@
 
 Branch `offline-pl` is [OCPP.Core](https://github.com/dallmann-consulting/OCPP.Core) with these changes:
 
-1. **Works without internet access** – the management UI no longer loads Bootstrap, Font Awesome, jQuery and the datepicker from CDNs. Bootstrap 4.5.3, bootstrap-datepicker 1.9.0 and Font Awesome Free 6.7.2 (taken from their official GitHub releases) are in `OCPP.Core.Management/wwwroot/lib`, and `_Layout.cshtml` references them locally. Useful for isolated (OT) networks.
-2. **Polish UI** – `Resources/*.pl.resx` (all 455 texts), `pl` added to the supported cultures in `Startup.cs` (the UI language follows the browser), Polish datepicker locale.
+1. **Works without internet access** – the management UI no longer loads Bootstrap, Font Awesome, jQuery and the datepicker from CDNs. Bootstrap 4.5.3, bootstrap-datepicker 1.9.0, Font Awesome Free 6.7.2 and jQuery Validation 1.19.1 (the same versions as the original CDN links) are in `OCPP.Core.Management/wwwroot/lib`, and `_Layout.cshtml` references them locally. The simulators use a local copy of jQuery 3.3.1 (`Simulators/jquery-3.3.1.min.js`). Useful for isolated (OT) networks.
+2. **Polish UI** – `Resources/*.pl.resx` (all 455 texts), `pl` added to the supported cultures in `Startup.cs` (the UI language follows the browser, fallback English as in the original), Polish datepicker locale, texts missing in the original resources added for Polish. With the Polish UI the CSV exports are written as UTF-8 (with BOM) so that Polish letters are kept; other languages keep ISO-8859-1.
 3. **Auto-refreshing overview** – the tiles on the start page are refreshed every 10 s without reloading the page (`Views/Home/Index.cshtml`, variable `intervalMs`); paused while the browser tab is hidden.
 4. **Simulator fixes** – `Simulators/simple simulator1.6_multi_connector.html`: meter start/stop from the input field, stopping a transaction answered with `Invalid`, RemoteStopTransaction and MeterValues with the right transaction ID.
 5. **Ready-to-run Windows release** – the release packages include the .NET 10 runtime (self-contained, no .NET installation needed on the target computer) and have the SQLite connection already activated in `appsettings.json` of both programs (script `wydanie/build-release.ps1`, source code unchanged).
@@ -29,8 +29,8 @@ License: GPL-3.0, like the original project. The bundled libraries keep their ow
 
 Gałąź `offline-pl` to OCPP.Core ze zmianami:
 
-1. **Praca bez internetu** – biblioteki panelu (Bootstrap, Font Awesome, kalendarz) są w `wwwroot/lib` zamiast w CDN.
-2. **Polski interfejs** – pliki `Resources/*.pl.resx`; język panelu wynika z ustawień przeglądarki.
+1. **Praca bez internetu** – biblioteki panelu (Bootstrap, Font Awesome, kalendarz, walidacja formularzy) są w `wwwroot/lib` zamiast w CDN, a symulatory korzystają z lokalnej kopii jQuery.
+2. **Polski interfejs** – pliki `Resources/*.pl.resx`; język panelu wynika z ustawień przeglądarki. Przy polskim interfejsie eksport CSV jest zapisywany w UTF-8, więc polskie litery zostają zachowane.
 3. **Odświeżanie przeglądu** – kafelki odświeżają się co 10 s bez przeładowania strony (`Views/Home/Index.cshtml`, zmienna `intervalMs`).
 4. **Poprawki symulatora** OCPP 1.6 z dwoma złączami.
 5. **Gotowa paczka dla Windows** – wydania zawierają wbudowane środowisko .NET 10 (self-contained, na komputerze docelowym nie trzeba instalować .NET) i mają już włączone połączenie z SQLite w `appsettings.json` obu programów (skrypt `wydanie/build-release.ps1`, kod źródłowy bez zmian).
