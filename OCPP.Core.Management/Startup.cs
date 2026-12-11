@@ -123,7 +123,7 @@ namespace OCPP.Core.Management
             app.UseRouting();
             app.UseAuthorization();
 
-            var supportedCultures = new[] { "pl", "en", "de" };
+            var supportedCultures = new[] { "en", "de", "pl" };
             var localizationOptions = new RequestLocalizationOptions().SetDefaultCulture(supportedCultures[0])
                 .AddSupportedCultures(supportedCultures)
                 .AddSupportedUICultures(supportedCultures);
