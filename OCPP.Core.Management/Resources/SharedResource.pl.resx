@@ -1,0 +1,474 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>Hasła nie są zgodne.</value>
+  </data>
+  <data name="FieldRequired" xml:space="preserve">
+    <value>Pole {0} jest wymagane.</value>
+  </data>
+  <data name="FieldMinLength" xml:space="preserve">
+    <value>Pole {0} musi mieć co najmniej {1} znaków.</value>
+  </data>
+  <data name="TransactionNoAuthorization" xml:space="preserve">
+    <value>Brak autoryzacji</value>
+  </data>
+  <data name="TransactionTagNotAuthorized" xml:space="preserve">
+    <value>{0} (bez autoryzacji)</value>
+  </data>
+  <data name="TransactionClosedAutomatically" xml:space="preserve">
+    <value>Zamknięta automatycznie</value>
+  </data>
+  <data name="TransactionTagNotPermitted" xml:space="preserve">
+    <value>{0} (niedozwolona)</value>
+  </data>
+  <data name="LoginInvalid" xml:space="preserve">
+    <value>Nieprawidłowe dane logowania</value>
+  </data>
+  <data name="LoginLockedOut" xml:space="preserve">
+    <value>Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za {0} min.</value>
+  </data>
+  <data name="MeterDecreased" xml:space="preserve">
+    <value>Stan licznika na końcu jest mniejszy niż na początku (błąd stacji ładowania?)</value>
+  </data>
+  <data name="ExportNote" xml:space="preserve">
+    <value>Uwaga</value>
+  </data>
+  <data name="EventCategory_Connection" xml:space="preserve">
+    <value>Połączenie</value>
+  </data>
+  <data name="EventCategory_Station" xml:space="preserve">
+    <value>Stacja</value>
+  </data>
+  <data name="EventCategory_Status" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="EventCategory_Authorization" xml:space="preserve">
+    <value>Autoryzacja</value>
+  </data>
+  <data name="EventCategory_Transaction" xml:space="preserve">
+    <value>Ładowanie</value>
+  </data>
+  <data name="EventCategory_Command" xml:space="preserve">
+    <value>Polecenie</value>
+  </data>
+  <data name="EventSeverity_Info" xml:space="preserve">
+    <value>Informacja</value>
+  </data>
+  <data name="EventSeverity_Warning" xml:space="preserve">
+    <value>Ostrzeżenie</value>
+  </data>
+  <data name="EventSeverity_Error" xml:space="preserve">
+    <value>Błąd</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Połączono (protokół {0})</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Rozłączono: {0}</value>
+  </data>
+  <data name="Close_NormalClosure" xml:space="preserve">
+    <value>zamknięte przez stację ładowania</value>
+  </data>
+  <data name="Close_Aborted" xml:space="preserve">
+    <value>przerwane</value>
+  </data>
+  <data name="Close_Closed" xml:space="preserve">
+    <value>zamknięte</value>
+  </data>
+  <data name="Event_ConnectionReplaced" xml:space="preserve">
+    <value>Połączenie zastąpione nowym połączeniem</value>
+  </data>
+  <data name="Event_ConnectionRefused" xml:space="preserve">
+    <value>Odrzucono nowe połączenie: stacja jest już połączona</value>
+  </data>
+  <data name="Event_AuthenticationFailed" xml:space="preserve">
+    <value>Logowanie stacji ładowania nie powiodło się: {0}</value>
+  </data>
+  <data name="AuthMethod_Password" xml:space="preserve">
+    <value>nieprawidłowa nazwa użytkownika lub hasło</value>
+  </data>
+  <data name="AuthMethod_Missing" xml:space="preserve">
+    <value>nie przesłano danych logowania</value>
+  </data>
+  <data name="AuthMethod_Certificate" xml:space="preserve">
+    <value>certyfikat się nie zgadza</value>
+  </data>
+  <data name="AuthMethod_NotConfigured" xml:space="preserve">
+    <value>nie skonfigurowano danych logowania, a uwierzytelnianie jest wymagane</value>
+  </data>
+  <data name="Event_Boot" xml:space="preserve">
+    <value>Uruchomienie stacji: {0}</value>
+  </data>
+  <data name="Event_Firmware" xml:space="preserve">
+    <value>firmware {0}</value>
+  </data>
+  <data name="Event_BootReason" xml:space="preserve">
+    <value>przyczyna: {0}</value>
+  </data>
+  <data name="Event_FirmwareChanged" xml:space="preserve">
+    <value>Zmiana firmware: {0} → {1}</value>
+  </data>
+  <data name="Event_StatusChanged" xml:space="preserve">
+    <value>Stan: {0} → {1}</value>
+  </data>
+  <data name="Event_StatusError" xml:space="preserve">
+    <value>błąd: {0}</value>
+  </data>
+  <data name="Status_Available" xml:space="preserve">
+    <value>dostępne</value>
+  </data>
+  <data name="Status_Occupied" xml:space="preserve">
+    <value>zajęte</value>
+  </data>
+  <data name="Status_Unavailable" xml:space="preserve">
+    <value>niedostępne</value>
+  </data>
+  <data name="Status_Faulted" xml:space="preserve">
+    <value>awaria</value>
+  </data>
+  <data name="Event_TokenAccepted" xml:space="preserve">
+    <value>Karta {0} zaakceptowana ({1})</value>
+  </data>
+  <data name="Event_TokenRejected" xml:space="preserve">
+    <value>Karta {0} odrzucona: {1} ({2})</value>
+  </data>
+  <data name="AuthAction_Authorize" xml:space="preserve">
+    <value>autoryzacja</value>
+  </data>
+  <data name="AuthAction_Start" xml:space="preserve">
+    <value>start</value>
+  </data>
+  <data name="AuthAction_Stop" xml:space="preserve">
+    <value>stop</value>
+  </data>
+  <data name="AuthStatus_Invalid" xml:space="preserve">
+    <value>nieznana lub nieważna</value>
+  </data>
+  <data name="AuthStatus_Unknown" xml:space="preserve">
+    <value>nieznana</value>
+  </data>
+  <data name="AuthStatus_Blocked" xml:space="preserve">
+    <value>zablokowana</value>
+  </data>
+  <data name="AuthStatus_Expired" xml:space="preserve">
+    <value>wygasła</value>
+  </data>
+  <data name="AuthStatus_ConcurrentTx" xml:space="preserve">
+    <value>już w użyciu</value>
+  </data>
+  <data name="Event_TransactionStarted" xml:space="preserve">
+    <value>Rozpoczęto ładowanie {0}</value>
+  </data>
+  <data name="Event_TransactionStopped" xml:space="preserve">
+    <value>Zakończono ładowanie {0}</value>
+  </data>
+  <data name="Event_TransactionClosedAutomatically" xml:space="preserve">
+    <value>Ładowanie {0} zamknięte automatycznie (brak komunikatu stop, rozpoczęło się nowe ładowanie)</value>
+  </data>
+  <data name="Event_StopTagNotPermitted" xml:space="preserve">
+    <value>Ładowanie {0} zakończone kartą {1}, która nie jest kartą startową {2} ani nie należy do jej grupy</value>
+  </data>
+  <data name="Event_MeterDecreased" xml:space="preserve">
+    <value>Ładowanie {0}: stan licznika spadł z {1} do {2} kWh - {3}</value>
+  </data>
+  <data name="Event_MeterTakenOver" xml:space="preserve">
+    <value>przyjęto wartość końcową</value>
+  </data>
+  <data name="Event_MeterIgnored" xml:space="preserve">
+    <value>pominięto wartość pośrednią</value>
+  </data>
+  <data name="Event_Token" xml:space="preserve">
+    <value>karta {0}</value>
+  </data>
+  <data name="Event_MeterStart" xml:space="preserve">
+    <value>licznik {0} kWh</value>
+  </data>
+  <data name="Event_Energy" xml:space="preserve">
+    <value>{0} kWh</value>
+  </data>
+  <data name="Event_StopReason" xml:space="preserve">
+    <value>przyczyna: {0}</value>
+  </data>
+  <data name="Event_Command" xml:space="preserve">
+    <value>Polecenie '{0}': {1}</value>
+  </data>
+  <data name="Event_CommandUser" xml:space="preserve">
+    <value>przez {0}</value>
+  </data>
+  <data name="Command_Reset" xml:space="preserve">
+    <value>ponowne uruchomienie</value>
+  </data>
+  <data name="Command_UnlockConnector" xml:space="preserve">
+    <value>odblokowanie złącza</value>
+  </data>
+  <data name="Command_RemoteStartTransaction" xml:space="preserve">
+    <value>rozpoczęcie ładowania</value>
+  </data>
+  <data name="Command_RequestStartTransaction" xml:space="preserve">
+    <value>rozpoczęcie ładowania</value>
+  </data>
+  <data name="Command_RemoteStopTransaction" xml:space="preserve">
+    <value>zakończenie ładowania</value>
+  </data>
+  <data name="Command_RequestStopTransaction" xml:space="preserve">
+    <value>zakończenie ładowania</value>
+  </data>
+  <data name="Command_ChangeConfiguration" xml:space="preserve">
+    <value>zmiana konfiguracji</value>
+  </data>
+  <data name="Command_SetVariables" xml:space="preserve">
+    <value>zmiana konfiguracji</value>
+  </data>
+  <data name="Command_SetChargingProfile" xml:space="preserve">
+    <value>ograniczenie mocy ładowania</value>
+  </data>
+  <data name="Command_ClearChargingProfile" xml:space="preserve">
+    <value>usunięcie ograniczenia mocy</value>
+  </data>
+  <data name="Result_Accepted" xml:space="preserve">
+    <value>zaakceptowano</value>
+  </data>
+  <data name="Result_Rejected" xml:space="preserve">
+    <value>odrzucono</value>
+  </data>
+  <data name="Result_Unlocked" xml:space="preserve">
+    <value>odblokowano</value>
+  </data>
+  <data name="Result_UnlockFailed" xml:space="preserve">
+    <value>odblokowanie nie powiodło się</value>
+  </data>
+  <data name="Result_Scheduled" xml:space="preserve">
+    <value>zaplanowano</value>
+  </data>
+  <data name="Result_RebootRequired" xml:space="preserve">
+    <value>zaakceptowano, wymagane ponowne uruchomienie</value>
+  </data>
+  <data name="Result_Timeout" xml:space="preserve">
+    <value>brak odpowiedzi (przekroczono czas)</value>
+  </data>
+  <data name="Result_Disconnected" xml:space="preserve">
+    <value>stacja ładowania nie jest połączona</value>
+  </data>
+  <data name="Result_CallError" xml:space="preserve">
+    <value>błąd stacji ładowania</value>
+  </data>
+  <data name="Result_InvalidAnswer" xml:space="preserve">
+    <value>nieprawidłowa odpowiedź</value>
+  </data>
+  <data name="Result_Answered" xml:space="preserve">
+    <value>odpowiedziano</value>
+  </data>
+  <data name="Event_SecurityEvent" xml:space="preserve">
+    <value>Zdarzenie bezpieczeństwa: {0}</value>
+  </data>
+  <data name="Security_FirmwareUpdated" xml:space="preserve">
+    <value>zaktualizowano firmware</value>
+  </data>
+  <data name="Security_StartupOfTheDevice" xml:space="preserve">
+    <value>uruchomiono stację ładowania</value>
+  </data>
+  <data name="Security_ResetOrReboot" xml:space="preserve">
+    <value>reset lub ponowne uruchomienie</value>
+  </data>
+  <data name="Security_SettingSystemTime" xml:space="preserve">
+    <value>zmieniono czas systemowy</value>
+  </data>
+  <data name="Security_FailedToAuthenticateAtCsms" xml:space="preserve">
+    <value>logowanie do serwera nie powiodło się</value>
+  </data>
+  <data name="Security_CsmsFailedToAuthenticate" xml:space="preserve">
+    <value>odrzucono logowanie serwera</value>
+  </data>
+  <data name="Security_SecurityLogWasCleared" xml:space="preserve">
+    <value>wyczyszczono dziennik bezpieczeństwa</value>
+  </data>
+  <data name="Security_ReconfigurationOfSecurityParameters" xml:space="preserve">
+    <value>zmieniono parametry bezpieczeństwa</value>
+  </data>
+  <data name="Security_MemoryExhaustion" xml:space="preserve">
+    <value>pamięć prawie pełna</value>
+  </data>
+  <data name="Security_InvalidMessages" xml:space="preserve">
+    <value>odebrano nieprawidłowe komunikaty</value>
+  </data>
+  <data name="Security_AttemptedReplayAttacks" xml:space="preserve">
+    <value>odebrano powtórzony komunikat</value>
+  </data>
+  <data name="Security_TamperDetectionActivated" xml:space="preserve">
+    <value>wykryto ingerencję w urządzenie</value>
+  </data>
+  <data name="Security_InvalidFirmwareSignature" xml:space="preserve">
+    <value>nieprawidłowy podpis firmware</value>
+  </data>
+  <data name="Security_InvalidFirmwareSigningCertificate" xml:space="preserve">
+    <value>nieprawidłowy certyfikat podpisu firmware</value>
+  </data>
+  <data name="Security_InvalidCsmsCertificate" xml:space="preserve">
+    <value>nieprawidłowy certyfikat serwera</value>
+  </data>
+  <data name="Security_InvalidChargingStationCertificate" xml:space="preserve">
+    <value>nieprawidłowy certyfikat stacji ładowania</value>
+  </data>
+  <data name="Security_InvalidTLSVersion" xml:space="preserve">
+    <value>niedozwolona wersja TLS</value>
+  </data>
+  <data name="Security_InvalidTLSCipherSuite" xml:space="preserve">
+    <value>niedozwolony zestaw szyfrów TLS</value>
+  </data>
+  <data name="Event_StationEvent" xml:space="preserve">
+    <value>Komunikat stacji ładowania: {0} = {1}</value>
+  </data>
+  <data name="Event_StationEventCleared" xml:space="preserve">
+    <value>usunięto</value>
+  </data>
+  <data name="Event_FunctionNotSupported" xml:space="preserve">
+    <value>Funkcja nieobsługiwana przez serwer: {0} (odpowiedź: {1})</value>
+  </data>
+  <data name="Function_SignCertificate" xml:space="preserve">
+    <value>podpisanie certyfikatu</value>
+  </data>
+  <data name="Function_Get15118EVCertificate" xml:space="preserve">
+    <value>certyfikat ISO 15118 pojazdu</value>
+  </data>
+  <data name="Function_GetCertificateStatus" xml:space="preserve">
+    <value>status certyfikatu (OCSP)</value>
+  </data>
+  <data name="Function_NotifyEVChargingNeeds" xml:space="preserve">
+    <value>harmonogram ładowania pojazdu (ISO 15118)</value>
+  </data>
+  <data name="Event_UnexpectedMessage" xml:space="preserve">
+    <value>Nieoczekiwany komunikat '{0}' (serwer go nie żądał, zaakceptowano)</value>
+  </data>
+  <data name="Event_UnsupportedMessage" xml:space="preserve">
+    <value>Komunikat '{0}' nie jest obsługiwany przez serwer (odrzucono)</value>
+  </data>
+  <data name="Result_Failed" xml:space="preserve">
+    <value>niepowodzenie</value>
+  </data>
+  <data name="Result_NoChargingProfile" xml:space="preserve">
+    <value>brak harmonogramu ładowania</value>
+  </data>
+  <data name="Event_ConnectionRefusedProtocol" xml:space="preserve">
+    <value>Odrzucono połączenie: nie zaproponowano obsługiwanej wersji OCPP ({0})</value>
+  </data>
+  <data name="Event_RemoteStartId" xml:space="preserve">
+    <value>ID zdalnego startu {0}</value>
+  </data>
+</root>
