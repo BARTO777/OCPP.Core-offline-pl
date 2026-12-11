@@ -13,8 +13,9 @@ OCPP.Core prepared for networks **without internet access** (e.g. isolated OT ne
 - `OCPP.Core.Server` – OCPP server (port 8081),
 - `OCPP.Core.Management` – web management UI (port 8082),
 - `SQLite` – empty database, already activated in `appsettings.json` of both programs,
-- `Simulators` – charge point simulators for testing,
-- `README-FIRST.txt` – step-by-step guide for the first start (`CZYTAJ-MNIE.txt` in Polish).
+- `Simulators` – charge point simulators for testing.
+
+First start: see "Quick run with published release" in [Installation.md](https://github.com/BARTO777/OCPP.Core-offline-pl/blob/offline-pl/Installation.md#quick-run-with-published-release) – the SQLite connection is already activated, so start `OCPP.Core.Server.exe` and `OCPP.Core.Management.exe` from their folders and open http://localhost:8082.
 
 Both programs include the .NET 10 runtime – no need to install .NET or the Hosting Bundle.
 
@@ -42,8 +43,9 @@ OCPP.Core przygotowany do pracy **bez dostępu do internetu** (np. izolowana sie
 - `OCPP.Core.Server` – serwer OCPP (port 8081),
 - `OCPP.Core.Management` – panel WWW (port 8082),
 - `SQLite` – pusta baza danych, już włączona w `appsettings.json` obu programów,
-- `Simulators` – symulatory stacji do testów,
-- `CZYTAJ-MNIE.txt` – instrukcja pierwszego uruchomienia krok po kroku (`README-FIRST.txt` po angielsku).
+- `Simulators` – symulatory stacji do testów.
+
+Pierwsze uruchomienie: rozdział „Quick run with published release” w [Installation.md](https://github.com/BARTO777/OCPP.Core-offline-pl/blob/offline-pl/Installation.md#quick-run-with-published-release) – połączenie z SQLite jest już włączone, więc wystarczy uruchomić `OCPP.Core.Server.exe` i `OCPP.Core.Management.exe` z ich folderów i otworzyć http://localhost:8082.
 
 Programy zawierają wbudowane środowisko .NET 10 – nie trzeba instalować .NET ani Hosting Bundle.
 

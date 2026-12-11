@@ -82,12 +82,6 @@ Copy-Item (Join-Path $repo "SQLite/OCPP.Core.sqlite") $sqlite
 Copy-Item (Join-Path $repo "Simulators") (Join-Path $stage "Simulators") -Recurse
 Copy-Item (Join-Path $repo "LICENSE") $stage
 Copy-Item (Join-Path $repo "README-offline-pl.md") $stage
-# Instrukcje PL i EN: koncowki linii Windows (CRLF) i UTF-8 z BOM - dla Notatnika
-foreach ($txt in "CZYTAJ-MNIE.txt", "README-FIRST.txt") {
-    $readme = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot $txt))
-    $readme = [regex]::Replace($readme.TrimStart([char]0xFEFF), "\r?\n", "`r`n")
-    [System.IO.File]::WriteAllText((Join-Path $stage $txt), $readme, (New-Object System.Text.UTF8Encoding($true)))
-}
 
 Write-Host "=== ZIP ==="
 Add-Type -AssemblyName System.IO.Compression.FileSystem
