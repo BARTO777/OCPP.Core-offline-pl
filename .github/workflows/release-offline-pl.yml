@@ -3,19 +3,22 @@
 #
 # Dwa sposoby uruchomienia:
 #  1. Na GitHubie: zakladka Actions -> "Wydanie offline-pl" -> "Run workflow",
-#     wpisac numer wersji (np. v1.9.0-pl.1). Workflow sam utworzy tag i Release.
-#  2. Wypchniecie tagu z komputera:  git tag v1.9.0-pl.1 ; git push origin v1.9.0-pl.1
+#     wpisac numer wersji (np. V1.9.0-PL.1). Workflow sam utworzy tag i Release.
+#  2. Wypchniecie tagu z komputera:  git tag V1.9.0-PL.1 ; git push origin V1.9.0-PL.1
+#
+# Format wersji: V<wersja autora>-PL.<numer naszej poprawki>, np. V1.9.0-PL.1
+# (wielkie V i PL, jak tagi autora V1.9.0).
 name: Wydanie offline-pl
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Numer wersji = nazwa tagu, np. v1.9.0-pl.1"
+        description: "Numer wersji = nazwa tagu, np. V1.9.0-PL.1"
         required: true
   push:
     tags:
-      - "v*-pl.*"
+      - "V*-PL.*"
 
 permissions:
   contents: write
@@ -29,8 +32,8 @@ jobs:
       - name: Sprawdzenie numeru wersji
         shell: pwsh
         run: |
-          if ($env:RELEASE_TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+-pl\.[0-9]+$') {
-            throw "Niepoprawny numer wersji '$env:RELEASE_TAG' (oczekiwany format: v1.9.0-pl.1)"
+          if ($env:RELEASE_TAG -cnotmatch '^V[0-9]+\.[0-9]+\.[0-9]+-PL\.[0-9]+$') {
+            throw "Niepoprawny numer wersji '$env:RELEASE_TAG' (oczekiwany format: V1.9.0-PL.1, wielkie V i PL)"
           }
 
       - name: Pobranie kodu
@@ -61,7 +64,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $zip = "artifacts/OCPP.Core-offline-pl-$($env:RELEASE_TAG)-win-x64.zip"
+          $zip = (Get-ChildItem artifacts/*.zip | Select-Object -First 1).FullName
+          Write-Host "Plik: $zip"
           gh release view $env:RELEASE_TAG --repo "${{ github.repository }}" *> $null
           if ($LASTEXITCODE -eq 0) {
             # Wydanie juz istnieje (np. utworzone recznie) - podmiana plikow
@@ -70,7 +74,7 @@ jobs:
             gh release create $env:RELEASE_TAG $zip "$zip.sha256" `
               --repo "${{ github.repository }}" `
               --target "${{ github.sha }}" `
-              --title "OCPP.Core offline-pl $($env:RELEASE_TAG)" `
+              --title "$($env:RELEASE_TAG)" `
               --notes-file wydanie/OPIS-WYDANIA.md
           }
           if ($LASTEXITCODE -ne 0) { throw "gh release zakonczone bledem ($LASTEXITCODE)" }

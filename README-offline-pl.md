@@ -11,6 +11,8 @@ Branch `offline-pl` is [OCPP.Core](https://github.com/dallmann-consulting/OCPP.C
 
 The OCPP server (OCPP.Core.Server) is unchanged.
 
+**Download:** ready-to-run Windows packages (self-contained, no .NET installation needed) are on the [Releases](https://github.com/BARTO777/OCPP.Core-offline-pl/releases) page, tagged `V<original version>-PL.<n>`, e.g. `V1.9.0-PL.1`. They are built by the GitHub Actions workflow `.github/workflows/release-offline-pl.yml` (Actions → "Wydanie offline-pl" → Run workflow); the same package can be built locally with `.\wydanie\build-release.ps1 -Version V1.9.0-PL.1`.
+
 **Base version:** tag `V1.9.0`. **Build:** .NET 10 SDK,
 ```
 dotnet publish OCPP.Core.Server/OCPP.Core.Server.csproj -c Release -o <dir>/OCPP.Core.Server
@@ -30,5 +32,7 @@ Gałąź `offline-pl` to OCPP.Core ze zmianami:
 2. **Polski interfejs** – pliki `Resources/*.pl.resx`; język panelu wynika z ustawień przeglądarki.
 3. **Odświeżanie przeglądu** – kafelki odświeżają się co 10 s bez przeładowania strony (`Views/Home/Index.cshtml`, zmienna `intervalMs`).
 4. **Poprawki symulatora** OCPP 1.6 z dwoma złączami.
+
+**Pobieranie:** gotowe paczki dla Windows (z wbudowanym .NET, bez instalacji) są na stronie [Releases](https://github.com/BARTO777/OCPP.Core-offline-pl/releases), z tagami `V<wersja oryginału>-PL.<n>`, np. `V1.9.0-PL.1`. Buduje je workflow GitHub Actions (Actions → „Wydanie offline-pl” → Run workflow); tę samą paczkę można zbudować lokalnie: `.\wydanie\build-release.ps1 -Version V1.9.0-PL.1`.
 
 Wersja bazowa: tag `V1.9.0`. Budowanie: .NET 10 SDK i dwa polecenia `dotnet publish` jak wyżej.

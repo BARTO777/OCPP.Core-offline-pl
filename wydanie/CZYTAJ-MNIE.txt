@@ -3,11 +3,12 @@
 
 Zawartość:
   OCPP.Core.Server\       serwer OCPP (stacje ładowania łączą się tutaj), port 8081
-  OCPP.Core.Management\   panel WWW po polsku, port 8082
+  OCPP.Core.Management\   panel WWW (polski / angielski / niemiecki), port 8082
   SQLite\                 pusta baza danych SQLite (tu zapisują się wszystkie dane)
   Simulators\             symulatory stacji OCPP (pliki HTML do testów w przeglądarce)
   README-offline-pl.md    opis zmian względem oryginalnego OCPP.Core
   LICENSE                 licencja GPL-3.0
+  README-FIRST.txt        ta instrukcja po angielsku
 
 Programy zawierają wbudowane środowisko .NET 10 – na komputerze NIE trzeba
 instalować .NET ani .NET Hosting Bundle. Działają bez dostępu do internetu.
@@ -19,7 +20,8 @@ PIERWSZE URUCHOMIENIE
    wybierz „Właściwości”, na dole zaznacz „Odblokuj” i kliknij OK.
    (Bez tego Windows może pytać o zgodę przy każdym programie.)
 
-2. Rozpakuj ZIP, np. do folderu C:\OCPP.Core-PL
+2. Rozpakuj ZIP (prawy przycisk → „Wyodrębnij wszystkie…”) i jako folder
+   docelowy wpisz np. C:\OCPP.Core-PL
    Wewnątrz powinny być foldery OCPP.Core.Server, OCPP.Core.Management i SQLite
    obok siebie.
 
@@ -64,6 +66,9 @@ WAŻNE
       ws://<adres IP komputera z serwerem>:8081/OCPP/<ChargePointId>
   gdzie <ChargePointId> to identyfikator stacji założonej wcześniej w panelu
   (menu „Stacje ładowania” → przycisk „Nowa”).
+
+* Język panelu wybierany jest według ustawień przeglądarki (polski, angielski
+  lub niemiecki). Dla innych języków przeglądarki panel wyświetla się po polsku.
 
 * Kopia zapasowa: zatrzymaj oba programy (zamknij okna konsoli) i skopiuj cały
   folder SQLite.
