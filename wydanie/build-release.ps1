@@ -31,12 +31,30 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 if (Test-Path $zip)   { Remove-Item $zip -Force }
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
 
+# Uruchamia polecenie dotnet; przy bledzie ponawia (do 3 prob).
+# Na czystym komputerze (np. GitHub Actions) pierwsze pobieranie pakietow NuGet
+# potrafi sporadycznie zakonczyc sie bledem NU1201 - kolejna proba juz przechodzi.
+function Invoke-Dotnet([string]$Title, [string[]]$Arguments) {
+    for ($try = 1; $try -le 3; $try++) {
+        Write-Host "=== $Title (proba $try) ==="
+        & dotnet @Arguments
+        if ($LASTEXITCODE -eq 0) { return }
+        Write-Warning "$Title zakonczone bledem ($LASTEXITCODE)"
+        Start-Sleep -Seconds 5
+    }
+    throw "$Title zakonczone bledem po 3 probach"
+}
+
+# Najpierw pobranie pakietow dla bibliotek, po kolei (nie rownolegle)
+foreach ($lib in "OCPP.Core.Server.Extensions", "OCPP.Core.Database") {
+    $csproj = Join-Path (Join-Path $repo $lib) "$lib.csproj"
+    Invoke-Dotnet "dotnet restore $lib" @("restore", $csproj)
+}
+
 foreach ($project in "OCPP.Core.Server", "OCPP.Core.Management") {
     $csproj = Join-Path (Join-Path $repo $project) "$project.csproj"
     $target = Join-Path $stage $project
-    Write-Host "=== dotnet publish $project ($Runtime, self-contained) ==="
-    dotnet publish $csproj -c Release -r $Runtime --self-contained true -o $target
-    if ($LASTEXITCODE -ne 0) { throw "dotnet publish $project zakonczone bledem ($LASTEXITCODE)" }
+    Invoke-Dotnet "dotnet publish $project ($Runtime, self-contained)" @("publish", $csproj, "-c", "Release", "-r", $Runtime, "--self-contained", "true", "-o", $target)
 
     # Wlaczenie bazy SQLite w appsettings.json (sciezka wzgledna .\..\SQLite\OCPP.Core.sqlite)
     $settings = Join-Path $target "appsettings.json"
