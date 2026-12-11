@@ -90,3 +90,28 @@
     }
 }
 
+@section Scripts {
+    <script>
+        // Automatyczne odswiezanie kafelkow co 10 s (bez przeladowania calej strony)
+        (function () {
+            var intervalMs = 10000;
+            function refreshTiles() {
+                if (document.hidden) return; // karta w tle - nie odpytuj
+                fetch(window.location.href, { credentials: 'same-origin', cache: 'no-store' })
+                    .then(function (r) {
+                        if (!r.ok || r.redirected) throw new Error('skip'); // np. wygasla sesja -> strona logowania
+                        return r.text();
+                    })
+                    .then(function (html) {
+                        var doc = new DOMParser().parseFromString(html, 'text/html');
+                        var fresh = doc.querySelector('.tilegrid');
+                        var current = document.querySelector('.tilegrid');
+                        if (fresh && current) current.innerHTML = fresh.innerHTML;
+                    })
+                    .catch(function () { /* blad sieci - sprobuj przy nastepnym cyklu */ });
+            }
+            setInterval(refreshTiles, intervalMs);
+            document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshTiles(); });
+        })();
+    </script>
+}
