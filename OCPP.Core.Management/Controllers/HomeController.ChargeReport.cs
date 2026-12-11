@@ -77,7 +77,7 @@ namespace OCPP.Core.Management.Controllers
                 }
 
                 var fileName = $"ChargeReport_{DateTime.Now:yyyyMMddHHmmss}.csv";
-                return File(Encoding.GetEncoding("ISO-8859-1").GetBytes(csv.ToString()), "text/csv", fileName);
+                return File(CsvBytes(csv.ToString()), "text/csv", fileName);
             }
             catch (Exception exp)
             {
@@ -231,7 +231,7 @@ namespace OCPP.Core.Management.Controllers
                 }
 
                 var fileName = $"AllTransactions_{DateTime.Now:yyyyMMddHHmmss}.csv";
-                return File(Encoding.GetEncoding("ISO-8859-1").GetBytes(csv.ToString()), "text/csv", fileName);
+                return File(CsvBytes(csv.ToString()), "text/csv", fileName);
             }
             catch (Exception exp)
             {

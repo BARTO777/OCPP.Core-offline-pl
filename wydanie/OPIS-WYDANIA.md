@@ -3,10 +3,10 @@
 OCPP.Core prepared for networks **without internet access** (e.g. isolated OT networks), built from the `offline-pl` branch on top of the original OCPP.Core release V1.9.0.
 
 ### Changes compared to the original
-- the management UI works offline: Bootstrap, datepicker and Font Awesome are included locally instead of loaded from a CDN,
+- the management UI and the simulators work offline: Bootstrap, datepicker, Font Awesome, jQuery Validation and jQuery are included locally instead of loaded from a CDN,
 - the overview tiles refresh automatically,
 - fixed OCPP 1.6 simulator with two connectors,
-- Polish translation of the management UI (the language follows the browser: English, German or Polish),
+- Polish translation of the management UI (the language follows the browser: English, German or Polish; with Polish the CSV exports are UTF-8 and keep Polish letters),
 - ready-to-run Windows package: the .NET 10 runtime is included (self-contained, nothing to install) and the SQLite connection is already activated in `appsettings.json`.
 
 ### Download
@@ -34,10 +34,10 @@ Details: `README-offline-pl.md`. License GPL-3.0, source code in this repository
 OCPP.Core przygotowany do pracy **bez dostępu do internetu** (np. izolowana sieć OT), zbudowany z gałęzi `offline-pl` na bazie oryginalnego wydania OCPP.Core V1.9.0.
 
 ### Zmiany względem oryginału
-- panel działa bez internetu: Bootstrap, datepicker i Font Awesome są lokalnie zamiast z CDN,
+- panel i symulatory działają bez internetu: Bootstrap, datepicker, Font Awesome, jQuery Validation i jQuery są lokalnie zamiast z CDN,
 - automatyczne odświeżanie kafelków na stronie przeglądu,
 - poprawiony symulator OCPP 1.6 z dwoma złączami,
-- polskie tłumaczenie panelu (język wybierany według przeglądarki: polski, angielski lub niemiecki),
+- polskie tłumaczenie panelu (język wybierany według przeglądarki: polski, angielski lub niemiecki; po polsku eksport CSV w UTF-8 z polskimi literami),
 - gotowa paczka dla Windows: wbudowane środowisko .NET 10 (self-contained, nic nie trzeba instalować) i połączenie z SQLite już włączone w `appsettings.json`.
 
 ### Co pobrać

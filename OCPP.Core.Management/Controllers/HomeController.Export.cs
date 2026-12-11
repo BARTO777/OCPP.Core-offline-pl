@@ -37,6 +37,19 @@ namespace OCPP.Core.Management.Controllers
     {
         private const char DefaultCSVSeparator = ';';
 
+        // offline-pl: ISO-8859-1 has no Polish letters (ą, ć, ę, ł, ń, ś, ź, ż) - with the Polish UI
+        // the CSV files are written as UTF-8 with BOM (recognized by Excel). Other languages unchanged.
+        private static Encoding CsvEncoding =>
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl"
+                ? new UTF8Encoding(true)
+                : Encoding.GetEncoding("ISO-8859-1");
+
+        private static byte[] CsvBytes(string csv)
+        {
+            Encoding encoding = CsvEncoding;
+            return encoding.GetPreamble().Concat(encoding.GetBytes(csv)).ToArray();
+        }
+
         [Authorize]
         public IActionResult Export(string Id, string ConnectorId)
         {
@@ -53,7 +66,7 @@ namespace OCPP.Core.Management.Controllers
                     string.Join(DefaultCSVSeparator, row.Cells(1, lastColumn)
                                                     .Select(cell => EscapeCsvValue(cell.GetValue<string>(), DefaultCSVSeparator))));
 
-                using (var writer = new StreamWriter(memoryStream, Encoding.GetEncoding("ISO-8859-1"), 4096, true))
+                using (var writer = new StreamWriter(memoryStream, CsvEncoding, 4096, true))
                 {
                     foreach (var line in lines)
                     {

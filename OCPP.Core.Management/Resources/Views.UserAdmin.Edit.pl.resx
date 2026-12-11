@@ -138,4 +138,7 @@
   <data name="NewPassword" xml:space="preserve">
     <value>Nowe hasło</value>
   </data>
+  <data name="Username" xml:space="preserve">
+    <value>Nazwa użytkownika</value>
+  </data>
 </root>
