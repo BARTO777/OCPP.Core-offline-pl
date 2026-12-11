@@ -39,6 +39,21 @@ jobs:
       - name: Pobranie kodu
         uses: actions/checkout@v5
 
+      # Jesli tag o tej nazwie juz istnieje (np. zostal po usunietym wydaniu), musi wskazywac
+      # na ten sam commit, z ktorego budujemy - inaczej wydanie i "Source code" bylyby z innego commita.
+      - name: Sprawdzenie istniejacego tagu
+        shell: pwsh
+        run: |
+          $lines = @(git ls-remote --tags origin "refs/tags/$($env:RELEASE_TAG)" "refs/tags/$($env:RELEASE_TAG)^{}")
+          if ($lines.Count -gt 0) {
+            $peeled = $lines | Where-Object { $_ -like '*^{}' } | Select-Object -First 1
+            $line = if ($peeled) { $peeled } else { $lines[0] }
+            $sha = ($line -split '\s+')[0]
+            if ($sha -ne "${{ github.sha }}") {
+              throw "Tag $($env:RELEASE_TAG) juz istnieje i wskazuje na commit $sha, a budowany jest ${{ github.sha }}. Usun tag (Code -> Tags -> ... -> Delete tag) albo uzyj kolejnego numeru wersji."
+            }
+          }
+
       - name: Instalacja .NET 10 SDK
         id: dotnet
         uses: actions/setup-dotnet@v5
