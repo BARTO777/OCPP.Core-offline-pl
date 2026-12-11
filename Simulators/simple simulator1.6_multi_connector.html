@@ -195,7 +195,9 @@
 						}
 						else
 						{
-							logMsg("Transaction rejected: "+status);							
+							logMsg("Transaction rejected: "+status+" (transaction continues, as with a local whitelist in the charger; ID "+txId+")");
+							sessionStorage.setItem('TransactionId'+la.charAt(16), txId);
+							setTransactionStatus(parseInt(la.charAt(16)), true);
 						}
                     }
                     logMsg("Response: " + JSON.stringify(ddata[2]));
@@ -219,7 +221,8 @@
 
                             var stop_id = (JSON.parse(msg.data)[3].transactionId);
 
-                            stopTransaction(stop_id);
+                            var stop_conn = (sessionStorage.getItem('TransactionId2') == String(stop_id)) ? 2 : 1;
+                            stopTransaction(stop_conn, stop_id);
                             break;
                         case "RemoteStartTransaction":
                             //Need to get idTag, connectorId (map - ddata[3])
@@ -300,7 +303,7 @@
             "connectorId": connectorId,
             "idTag": idTag,
             "timestamp": formatDate(new Date()),
-            "meterStart": 0,
+            "meterStart": parseInt($("#metervalue"+connectorId).val()) || 0,
             "reservationId": 0
         }]);
         _websocket.send(strtT);
@@ -316,7 +319,7 @@
             "transactionId": parseInt(ssid),
             "idTag": $("#TAG").val(),
             "timestamp": formatDate(new Date()),
-            "meterStop": 20
+            "meterStop": parseInt($("#metervalue"+connectorId).val()) || 0
         }]);
         _websocket.send(stpT);
     }
@@ -371,7 +374,7 @@
 	function send_MeterValues(connectorId)
 	{
 		sessionStorage.setItem('LastAction', "MeterValues"+connectorId);
-		ssid = sessionStorage.getItem('TransactionId');
+		ssid = sessionStorage.getItem('TransactionId'+connectorId);
 		var meterVal = String($("#metervalue"+connectorId).val());
 		var socVal = String($("#soc"+connectorId).val());
 		var MV;
