@@ -1,6 +1,16 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Localization
 @inject IViewLocalizer Localizer
 @inject DatabaseStatus DatabaseStatus
+@{
+    // offline-pl: highlight the menu entry of the current page (before: "Overview" was always active)
+    string navController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string navAction = ViewContext.RouteData.Values["action"]?.ToString();
+    bool navHome = string.Equals(navController, Constants.HomeController, StringComparison.OrdinalIgnoreCase);
+    bool navOverview = navHome && (string.Equals(navAction, "Index", StringComparison.OrdinalIgnoreCase) || string.Equals(navAction, "Transactions", StringComparison.OrdinalIgnoreCase));
+    bool navReport = navHome && string.Equals(navAction, "ChargeReport", StringComparison.OrdinalIgnoreCase);
+    bool navAdmin = string.Equals(navController, "UserAdmin", StringComparison.OrdinalIgnoreCase) ||
+                    (navHome && new[] { "ChargeTag", "ChargePoint", "ChargePointConfiguration", "ChargePointEvents", "Connector", "Diagnostics" }.Contains(navAction, StringComparer.OrdinalIgnoreCase));
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,16 +36,16 @@
                 <ul class="navbar-nav mr-auto">
                     @if (this.User != null && this.User.Identity != null && this.User.Identity.IsAuthenticated)
                     {
-                        <li class="nav-item active">
-                            <a class="nav-link" href="~/">@Localizer["Overview"] <span class="sr-only">(current)</span></a>
+                        <li class="nav-item @(navOverview ? "active" : null)">
+                            <a class="nav-link" href="~/">@Localizer["Overview"]@if (navOverview) {<span class="sr-only"> (current)</span>}</a>
                         </li>
                         @* offline-pl: charge report for every logged-in user (before: only in the admin menu) *@
-                        <li class="nav-item">
-                            <a class="nav-link" href="~/Home/ChargeReport">@Localizer["ChargeReport"]</a>
+                        <li class="nav-item @(navReport ? "active" : null)">
+                            <a class="nav-link" href="~/Home/ChargeReport">@Localizer["ChargeReport"]@if (navReport) {<span class="sr-only"> (current)</span>}</a>
                         </li>
                         @if (this.User.IsInRole(Constants.AdminRoleName))
                         {
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown @(navAdmin ? "active" : null)">
                                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     @Localizer["Administration"]
                                 </a>
