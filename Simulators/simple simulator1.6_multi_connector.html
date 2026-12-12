@@ -378,7 +378,7 @@
 		if (ssid == null)
 			MV = JSON.stringify([2, id, "MeterValues", {"connectorId": connectorId, "meterValue": [{"timestamp": formatDate(new Date()), "sampledValue": [{"value": meterVal, "measurand": "Energy.Active.Import.Register"},{"value": "800", "measurand": "Power.Active.Import"},{"value": socVal, "measurand": "SoC"}]}]}]);
 		else
-			MV = JSON.stringify([2, id, "MeterValues", {"connectorId": connectorId, "transactionId": ssid, "meterValue": [{"timestamp": formatDate(new Date()), "sampledValue": [{"value": meterVal, "measurand": "Energy.Active.Import.Register"},{"value": "800", "measurand": "Power.Active.Import"},{"value": socVal, "measurand": "SoC"}]}]}]);
+			MV = JSON.stringify([2, id, "MeterValues", {"connectorId": connectorId, "transactionId": parseInt(ssid), "meterValue": [{"timestamp": formatDate(new Date()), "sampledValue": [{"value": meterVal, "measurand": "Energy.Active.Import.Register"},{"value": "800", "measurand": "Power.Active.Import"},{"value": socVal, "measurand": "SoC"}]}]}]);
 		_websocket.send(MV);
 	}
 	
