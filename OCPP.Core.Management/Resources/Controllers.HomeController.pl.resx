@@ -139,7 +139,7 @@
     <value>Karta RFID</value>
   </data>
   <data name="ChargeSum" xml:space="preserve">
-    <value>Pobrano</value>
+    <value>Pobrano (kWh)</value>
   </data>
   <data name="ChargeTagIdExists" xml:space="preserve">
     <value>Ten numer RFID już istnieje.</value>
@@ -160,7 +160,7 @@
     <value>Transakcje</value>
   </data>
   <data name="StartMeter" xml:space="preserve">
-    <value>Licznik początkowy</value>
+    <value>Licznik początkowy (kWh)</value>
   </data>
   <data name="StartTag" xml:space="preserve">
     <value>Karta rozpoczęcia</value>
@@ -172,7 +172,7 @@
     <value>Start</value>
   </data>
   <data name="StopMeter" xml:space="preserve">
-    <value>Licznik końcowy</value>
+    <value>Licznik końcowy (kWh)</value>
   </data>
   <data name="StopTag" xml:space="preserve">
     <value>Karta zakończenia</value>

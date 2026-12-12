@@ -154,7 +154,7 @@
     <value>Wysłano polecenie odblokowania złącza...</value>
   </data>
   <data name="LastMeter" xml:space="preserve">
-    <value>Ostatni stan licznika</value>
+    <value>Ostatni stan licznika (kWh)</value>
   </data>
   <data name="LastMeterTime" xml:space="preserve">
     <value>Czas odczytu licznika</value>
