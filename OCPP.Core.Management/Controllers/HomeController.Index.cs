@@ -42,6 +42,10 @@ namespace OCPP.Core.Management.Controllers
         // offline-pl: "No API-Key configured" is logged only once per process
         private static bool _noApiKeyWarned;
 
+        // offline-pl: an unreachable OCPP server is logged once (with details) and again when it is back.
+        // The overview refreshes itself every second, so logging every failed request would flood the console.
+        private static int _serverErrorLogged;
+
         public HomeController(
             IUserManager userManager,
             IStringLocalizer<HomeController> localizer,
@@ -53,6 +57,22 @@ namespace OCPP.Core.Management.Controllers
             _localizer = localizer;
             _sharedLocalizer = sharedLocalizer;
             Logger = loggerFactory.CreateLogger<HomeController>();
+        }
+
+        /// <summary>
+        /// offline-pl: logs a failed status request as error only the first time (until the server answers again),
+        /// repeated failures are logged on debug level without stack trace.
+        /// </summary>
+        private void LogServerError(Exception exp, string message, params object[] args)
+        {
+            if (System.Threading.Interlocked.Exchange(ref _serverErrorLogged, 1) == 0)
+            {
+                Logger.LogError(exp, message + " (repeated errors are logged on debug level until the server answers again)", args);
+            }
+            else
+            {
+                Logger.LogDebug(message, args);
+            }
         }
 
         [Authorize]
@@ -122,13 +142,13 @@ namespace OCPP.Core.Management.Controllers
                                 }
                                 else
                                 {
-                                    Logger.LogError("Index: Result of status web request is empty");
+                                    LogServerError(null, "Index: Result of status web request is empty");
                                     serverError = true;
                                 }
                             }
                             else
                             {
-                                Logger.LogError("Index: Result of status web request => httpStatus={0}", response.StatusCode);
+                                LogServerError(null, "Index: Result of status web request => httpStatus={0}", response.StatusCode);
                                 serverError = true;
                             }
                         }
@@ -137,13 +157,17 @@ namespace OCPP.Core.Management.Controllers
                     }
                     catch (Exception exp)
                     {
-                        Logger.LogError(exp, "Index: Error in status web request => {0}", exp.Message);
+                        LogServerError(exp, "Index: Error in status web request => {0}", exp.Message);
                         serverError = true;
                     }
 
                     if (serverError)
                     {
                         ViewBag.ErrorMsg = _localizer["ErrorOCPPServer"];
+                    }
+                    else if (System.Threading.Interlocked.Exchange(ref _serverErrorLogged, 0) == 1)
+                    {
+                        Logger.LogInformation("Index: Connection to OCPP server restored");
                     }
                 }
                 #endregion
