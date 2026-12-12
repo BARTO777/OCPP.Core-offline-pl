@@ -145,7 +145,7 @@
     <value>Ostatni stan</value>
   </data>
   <data name="LastStatusTimeLabel" xml:space="preserve">
-    <value>Czas ostatniego stanu</value>
+    <value>Czas ostatniego odczytu stanu</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Zapisz</value>
