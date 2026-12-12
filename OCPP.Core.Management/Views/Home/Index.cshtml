@@ -62,16 +62,17 @@
                 offlineCharging = !string.IsNullOrEmpty(chargeTime);
             }
 
+            @* offline-pl: link stretched over the whole card (flex column) => the footer always sits at the bottom edge, also when a text wraps *@
             <div class="card border-secondary" style="max-width: 18rem;">
-                <a href="~/Home/Transactions/@Uri.EscapeDataString(cpvm.ChargePointId)/@cpvm.ConnectorId" class="text-decoration-none">
+                <a href="~/Home/Transactions/@Uri.EscapeDataString(cpvm.ChargePointId)/@cpvm.ConnectorId" class="text-decoration-none d-flex flex-column h-100">
                     <div class="card-header @cpColor">
                         <i class="fas @cpIcon fa-2x"></i> @chargePointName
                     </div>
-                    <div class="card-body text-secondary">
+                    <div class="card-body text-secondary flex-grow-1">
                         <h5 class="card-title">@cpTitle</h5>
                         @if (offlineCharging)
                         {
-                            <p class="card-text">@Localizer["OfflineCharging"] @chargeTime</p>
+                            <p class="card-text">@Localizer["OfflineCharging"] <span class="text-nowrap">@chargeTime</span></p>
                         }
                         else if (!string.IsNullOrEmpty(chargeTime))
                         {
