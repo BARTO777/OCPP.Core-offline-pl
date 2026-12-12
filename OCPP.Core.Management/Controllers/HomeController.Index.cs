@@ -39,6 +39,9 @@ namespace OCPP.Core.Management.Controllers
         private readonly IStringLocalizer<HomeController> _localizer;
         private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
 
+        // offline-pl: "No API-Key configured" is logged only once per process
+        private static bool _noApiKeyWarned;
+
         public HomeController(
             IUserManager userManager,
             IStringLocalizer<HomeController> localizer,
@@ -89,7 +92,12 @@ namespace OCPP.Core.Management.Controllers
                             }
                             else
                             {
-                                Logger.LogWarning("Index: No API-Key configured!");
+                                // offline-pl: warn only once - the overview refreshes itself every second
+                                if (!_noApiKeyWarned)
+                                {
+                                    _noApiKeyWarned = true;
+                                    Logger.LogWarning("Index: No API-Key configured!");
+                                }
                             }
 
                             HttpResponseMessage response = await httpClient.GetAsync(uri);
@@ -125,7 +133,7 @@ namespace OCPP.Core.Management.Controllers
                             }
                         }
 
-                        Logger.LogInformation("Index: Result of status web request => Length={0}", onlineStatusList?.Length);
+                        Logger.LogDebug("Index: Result of status web request => Length={0}", onlineStatusList?.Length);
                     }
                     catch (Exception exp)
                     {
@@ -320,7 +328,7 @@ namespace OCPP.Core.Management.Controllers
                     }
                 }
 
-                Logger.LogInformation("Index: Found {0} charge points / connectors", overviewModel.ChargePoints?.Count);
+                Logger.LogDebug("Index: Found {0} charge points / connectors", overviewModel.ChargePoints?.Count);
             }
             catch (Exception exp)
             {
