@@ -4,7 +4,7 @@ OCPP.Core prepared for networks **without internet access** (e.g. isolated OT ne
 
 ### Changes compared to the original
 - the management UI and the simulators work offline: Bootstrap, datepicker, Font Awesome, jQuery Validation and jQuery are included locally instead of loaded from a CDN,
-- the overview, the connector list and the connector diagnostics refresh automatically; a charge point without a connection is shown as a grey "Offline" tile, and an unreachable OCPP server is reported on the page and logged once,
+- the overview, the connector list and the connector diagnostics refresh automatically; always 4 (or 2) tiles per row, so both connectors of a charge point stay together; a charge point without a connection is shown as a grey "Offline" tile, and an unreachable OCPP server is reported on the page and logged once,
 - fixed OCPP 1.6 simulator with two connectors,
 - charge report for billing: a transaction counts in the period in which it ended (no charging lost at the turn of a month), weeks Monday–Sunday, period in the export file names,
 - Polish translation of the management UI (the language follows the browser: English, German or Polish; with Polish the CSV exports are UTF-8 and keep Polish letters),
@@ -37,7 +37,7 @@ OCPP.Core przygotowany do pracy **bez dostępu do internetu** (np. izolowana sie
 
 ### Zmiany względem oryginału
 - panel i symulatory działają bez internetu: Bootstrap, datepicker, Font Awesome, jQuery Validation i jQuery są lokalnie zamiast z CDN,
-- automatyczne odświeżanie przeglądu, listy złączy i diagnostyki złączy; stacja bez połączenia ma szary kafelek „Offline”, a brak połączenia z serwerem OCPP jest pokazywany na stronie i zapisywany w logu raz,
+- automatyczne odświeżanie przeglądu, listy złączy i diagnostyki złączy; zawsze 4 (lub 2) kafelki w rzędzie, więc oba złącza stacji są obok siebie; stacja bez połączenia ma szary kafelek „Offline”, a brak połączenia z serwerem OCPP jest pokazywany na stronie i zapisywany w logu raz,
 - poprawiony symulator OCPP 1.6 z dwoma złączami,
 - raport ładowania do rozliczeń: transakcja liczona w okresie, w którym się zakończyła (ładowanie na przełomie miesiąca nie ginie), tydzień od poniedziałku do niedzieli, okres w nazwach plików eksportu,
 - polskie tłumaczenie panelu (język wybierany według przeglądarki: polski, angielski lub niemiecki; po polsku eksport CSV w UTF-8 z polskimi literami),
