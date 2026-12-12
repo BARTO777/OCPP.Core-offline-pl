@@ -130,7 +130,7 @@
     <value>Raport ładowania</value>
   </data>
   <data name="ChargeReportEnergy" xml:space="preserve">
-    <value>Energia</value>
+    <value>Energia (kWh)</value>
   </data>
   <data name="ChargeReportGroup" xml:space="preserve">
     <value>Grupa</value>

@@ -76,7 +76,7 @@ namespace OCPP.Core.Management.Controllers
                     }
                 }
 
-                var fileName = $"ChargeReport_{DateTime.Now:yyyyMMddHHmmss}.csv";
+                var fileName = $"ChargeReport_{report.StartDate:yyyy-MM-dd}_{report.StopDate:yyyy-MM-dd}.csv"; // offline-pl: period instead of creation time
                 return File(CsvBytes(csv.ToString()), "text/csv", fileName);
             }
             catch (Exception exp)
@@ -131,7 +131,7 @@ namespace OCPP.Core.Management.Controllers
                 using var stream = new MemoryStream();
                 workbook.SaveAs(stream);
                 var content = stream.ToArray();
-                var fileName = $"ChargeReport_{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+                var fileName = $"ChargeReport_{report.StartDate:yyyy-MM-dd}_{report.StopDate:yyyy-MM-dd}.xlsx"; // offline-pl: period instead of creation time
                 return File(content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
             }
             catch (Exception exp)
@@ -230,7 +230,7 @@ namespace OCPP.Core.Management.Controllers
                     csv.AppendLine();
                 }
 
-                var fileName = $"AllTransactions_{DateTime.Now:yyyyMMddHHmmss}.csv";
+                var fileName = $"AllTransactions_{PeriodForFileName(startDate, stopDate)}.csv"; // offline-pl: period instead of creation time
                 return File(CsvBytes(csv.ToString()), "text/csv", fileName);
             }
             catch (Exception exp)
@@ -313,7 +313,7 @@ namespace OCPP.Core.Management.Controllers
                 using var stream = new MemoryStream();
                 workbook.SaveAs(stream);
                 var content = stream.ToArray();
-                var fileName = $"AllTransactions_{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+                var fileName = $"AllTransactions_{PeriodForFileName(startDate, stopDate)}.xlsx"; // offline-pl: period instead of creation time
                 return File(content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
             }
             catch (Exception exp)
@@ -322,6 +322,16 @@ namespace OCPP.Core.Management.Controllers
                 TempData["ErrMessage"] = exp.Message;
                 return RedirectToAction("Error", new { Id = "" });
             }
+        }
+
+        /// <summary>
+        /// offline-pl: report period for file names ("2026-11-01_2026-11-30"), same defaults as the report
+        /// </summary>
+        private static string PeriodForFileName(DateTime? startDate, DateTime? stopDate)
+        {
+            DateTime start = (startDate ?? new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).AddMonths(-1)).Date;
+            DateTime stop = (stopDate ?? new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).AddDays(-1)).Date;
+            return $"{start:yyyy-MM-dd}_{stop:yyyy-MM-dd}";
         }
 
         private ChargeReportViewModel GenerateReport(DateTime? startDate, DateTime? stopDate)
@@ -346,9 +356,12 @@ namespace OCPP.Core.Management.Controllers
                                  from startCT in ft_tmp.DefaultIfEmpty()
                                  join stopCT in DbContext.ChargeTags on t.StopTagId equals stopCT.TagId into ft
                                  from stopCT in ft.DefaultIfEmpty()
-                                 where (t.StartTime >= dbStartDate &&
-                                        t.StartTime <= dbStopDate &&
-                                        (!t.StopTime.HasValue || t.StopTime < dbStopDate))
+                                 // offline-pl: a transaction belongs to the period in which it was finished
+                                 // (before: started AND finished in the period => charging over midnight at the
+                                 // end of a period was missing in both reports, open transactions counted with 0 kWh)
+                                 where (t.StopTime.HasValue &&
+                                        t.StopTime >= dbStartDate &&
+                                        t.StopTime < dbStopDate)
                                  select new TransactionExtended
                                  {
                                      TransactionId = t.TransactionId,
@@ -436,9 +449,12 @@ namespace OCPP.Core.Management.Controllers
                                  from startCT in ft_tmp.DefaultIfEmpty()
                                  join stopCT in DbContext.ChargeTags on t.StopTagId equals stopCT.TagId into ft
                                  from stopCT in ft.DefaultIfEmpty()
-                                 where (t.StartTime >= dbStartDate && 
-                                        t.StartTime <= dbStopDate && 
-                                        (!t.StopTime.HasValue || t.StopTime < dbStopDate))
+                                 // offline-pl: a transaction belongs to the period in which it was finished
+                                 // (before: started AND finished in the period => charging over midnight at the
+                                 // end of a period was missing in both reports, open transactions counted with 0 kWh)
+                                 where (t.StopTime.HasValue &&
+                                        t.StopTime >= dbStartDate &&
+                                        t.StopTime < dbStopDate)
                                  select new TransactionExtended
                                  {
                                      TransactionId = t.TransactionId,
