@@ -121,10 +121,10 @@
     <value>Hasła nie są zgodne.</value>
   </data>
   <data name="FieldRequired" xml:space="preserve">
-    <value>Pole {0} jest wymagane.</value>
+    <value>To pole jest wymagane.</value>
   </data>
   <data name="FieldMinLength" xml:space="preserve">
-    <value>Pole {0} musi mieć co najmniej {1} znaków.</value>
+    <value>To pole musi mieć co najmniej {1} znaków.</value>
   </data>
   <data name="TransactionNoAuthorization" xml:space="preserve">
     <value>Brak autoryzacji</value>
