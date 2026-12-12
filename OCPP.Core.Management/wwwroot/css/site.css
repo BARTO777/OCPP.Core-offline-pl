@@ -81,6 +81,19 @@ body {
     grid-auto-flow: dense;
 }
 
+/* offline-pl: always an even number of tiles per row (4 / 2), so the two connectors
+   of a charge point stay in one row; below 576px the rule above applies (1 or 2) */
+@media (min-width: 576px) {
+    .tilegrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 992px) {
+    .tilegrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
 .successColor {
     background-color: #90EE90;
 }
