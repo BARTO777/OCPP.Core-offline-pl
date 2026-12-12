@@ -484,6 +484,6 @@
     <value>Awaria</value>
   </data>
   <data name="ConnectorStatus_Undefined" xml:space="preserve">
-    <value>Nieokreślony</value>
+    <value>Nieznany</value>
   </data>
 </root>
