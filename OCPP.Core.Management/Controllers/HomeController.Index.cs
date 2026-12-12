@@ -75,6 +75,29 @@ namespace OCPP.Core.Management.Controllers
             }
         }
 
+        /// <summary>
+        /// offline-pl: the OCPP server answered => one log entry if it was not reachable before
+        /// </summary>
+        private void ServerAnswered(string source)
+        {
+            if (System.Threading.Interlocked.Exchange(ref _serverErrorLogged, 0) == 1)
+            {
+                Logger.LogInformation("{0}: Connection to OCPP server restored", source);
+            }
+        }
+
+        /// <summary>
+        /// offline-pl: "No API-Key configured" only once per process (the pages refresh themselves every second)
+        /// </summary>
+        private void WarnNoApiKey(string source)
+        {
+            if (!_noApiKeyWarned)
+            {
+                _noApiKeyWarned = true;
+                Logger.LogWarning("{0}: No API-Key configured!", source);
+            }
+        }
+
         [Authorize]
         public async Task<IActionResult> Index()
         {
@@ -113,11 +136,7 @@ namespace OCPP.Core.Management.Controllers
                             else
                             {
                                 // offline-pl: warn only once - the overview refreshes itself every second
-                                if (!_noApiKeyWarned)
-                                {
-                                    _noApiKeyWarned = true;
-                                    Logger.LogWarning("Index: No API-Key configured!");
-                                }
+                                WarnNoApiKey("Index");
                             }
 
                             HttpResponseMessage response = await httpClient.GetAsync(uri);
@@ -165,9 +184,9 @@ namespace OCPP.Core.Management.Controllers
                     {
                         ViewBag.ErrorMsg = _localizer["ErrorOCPPServer"];
                     }
-                    else if (System.Threading.Interlocked.Exchange(ref _serverErrorLogged, 0) == 1)
+                    else
                     {
-                        Logger.LogInformation("Index: Connection to OCPP server restored");
+                        ServerAnswered("Index");
                     }
                 }
                 #endregion
