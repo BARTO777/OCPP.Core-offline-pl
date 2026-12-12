@@ -22,7 +22,8 @@
     <link rel="stylesheet" href="~/lib/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="~/lib/bootstrap-datepicker/css/bootstrap-datepicker.min.css">
     <link rel="stylesheet" href="~/lib/bootstrap-dialog/bootstrap-dialog.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    @* offline-pl: version suffix => after an update the browser loads the new site.css instead of a cached one *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
     <header>
