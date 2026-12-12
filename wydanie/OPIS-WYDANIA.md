@@ -4,7 +4,7 @@ OCPP.Core prepared for networks **without internet access** (e.g. isolated OT ne
 
 ### Changes compared to the original
 - the management UI and the simulators work offline: Bootstrap, datepicker, Font Awesome, jQuery Validation and jQuery are included locally instead of loaded from a CDN,
-- the overview tiles refresh automatically,
+- the overview tiles refresh automatically; a charge point without a connection is shown as a grey "Offline" tile, and an unreachable OCPP server is reported on the page and logged once,
 - fixed OCPP 1.6 simulator with two connectors,
 - Polish translation of the management UI (the language follows the browser: English, German or Polish; with Polish the CSV exports are UTF-8 and keep Polish letters),
 - ready-to-run Windows package: the .NET 10 runtime is included (self-contained, nothing to install) and the SQLite connection is already activated in `appsettings.json`.
@@ -35,7 +35,7 @@ OCPP.Core przygotowany do pracy **bez dostępu do internetu** (np. izolowana sie
 
 ### Zmiany względem oryginału
 - panel i symulatory działają bez internetu: Bootstrap, datepicker, Font Awesome, jQuery Validation i jQuery są lokalnie zamiast z CDN,
-- automatyczne odświeżanie kafelków na stronie przeglądu,
+- automatyczne odświeżanie kafelków na stronie przeglądu; stacja bez połączenia ma szary kafelek „Offline”, a brak połączenia z serwerem OCPP jest pokazywany na stronie i zapisywany w logu raz,
 - poprawiony symulator OCPP 1.6 z dwoma złączami,
 - polskie tłumaczenie panelu (język wybierany według przeglądarki: polski, angielski lub niemiecki; po polsku eksport CSV w UTF-8 z polskimi literami),
 - gotowa paczka dla Windows: wbudowane środowisko .NET 10 (self-contained, nic nie trzeba instalować) i połączenie z SQLite już włączone w `appsettings.json`.

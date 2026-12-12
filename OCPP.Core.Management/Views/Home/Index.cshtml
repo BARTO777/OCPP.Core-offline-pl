@@ -8,6 +8,12 @@
 <br />
 @if (Model != null)
 {
+    @* offline-pl: everything inside #overviewContent is replaced by the auto refresh (tiles + server error) *@
+    <div id="overviewContent">
+    @{
+        // offline-pl: only when the server was asked (ServerApiUrl set) the connection state is known
+        bool connectionStateKnown = Model.ServerConnection || !string.IsNullOrEmpty(ViewBag.ErrorMsg);
+    }
     <div class="tilegrid">
         @foreach (ChargePointsOverviewViewModel cpvm in Model.ChargePoints)
         {
@@ -43,6 +49,17 @@
                     break;
             }
 
+            // offline-pl: no connection to the charge point (or to the OCPP server) => grey "Offline" tile.
+            // The status above is only the last known/guessed one, so it is not shown.
+            bool offlineCharging = false;
+            if (!cpvm.Online && connectionStateKnown)
+            {
+                cpIcon = "fa-unlink";
+                cpColor = "unavailableColor";
+                cpTitle = Localizer["Offline"].Value;
+                offlineCharging = !string.IsNullOrEmpty(chargeTime);
+            }
+
             <div class="card border-secondary" style="max-width: 18rem;">
                 <a href="~/Home/Transactions/@Uri.EscapeDataString(cpvm.ChargePointId)/@cpvm.ConnectorId" class="text-decoration-none">
                     <div class="card-header @cpColor">
@@ -50,7 +67,11 @@
                     </div>
                     <div class="card-body text-secondary">
                         <h5 class="card-title">@cpTitle</h5>
-                        @if (!string.IsNullOrEmpty(chargeTime))
+                        @if (offlineCharging)
+                        {
+                            <p class="card-text">@Localizer["OfflineCharging"] @chargeTime</p>
+                        }
+                        else if (!string.IsNullOrEmpty(chargeTime))
                         {
                             <p class="card-text">@chargeTime</p>
                         }
@@ -88,11 +109,12 @@
             @ViewBag.ErrorMsg
         </div>
     }
+    </div>
 }
 
 @section Scripts {
     <script>
-        // Automatyczne odswiezanie kafelkow co 1 s (bez przeladowania calej strony)
+        // Automatyczne odswiezanie kafelkow (i komunikatu o bledzie serwera) co 1 s (bez przeladowania calej strony)
         (function () {
             var intervalMs = 1000;
             var busy = false; // nie wysylaj nowego zapytania, dopoki poprzednie trwa
@@ -106,8 +128,8 @@
                     })
                     .then(function (html) {
                         var doc = new DOMParser().parseFromString(html, 'text/html');
-                        var fresh = doc.querySelector('.tilegrid');
-                        var current = document.querySelector('.tilegrid');
+                        var fresh = doc.querySelector('#overviewContent');
+                        var current = document.querySelector('#overviewContent');
                         if (fresh && current) current.innerHTML = fresh.innerHTML;
                     })
                     .catch(function () { /* blad sieci - sprobuj przy nastepnym cyklu */ })
