@@ -1,6 +1,7 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Localization
 @model ConnectorStatusViewModel
 @inject IViewLocalizer Localizer
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = @Localizer["Title"];
 }
@@ -46,7 +47,7 @@
                         </td>
                         <td>@cs.ConnectorId</td>
                         <td><a href="@Url.Action("Connector", Constants.HomeController, new { id = cs.ChargePointId, connectorId = cs.ConnectorId.ToString() })"><i class="fas fa-edit" title="@Localizer["Edit"]"></i></a> @cs.ConnectorName</td>
-                        <td>@((!string.IsNullOrEmpty(cs.LastStatus)) ? cs.LastStatus : "-")</td>
+                        <td>@((!string.IsNullOrEmpty(cs.LastStatus)) ? ConnectorStatusDisplay.Text(cs.LastStatus, SharedLocalizer) : "-")</td>
                         <td>@((cs.LastStatusTime.HasValue) ? string.Format("{0:G}", cs.LastStatusTime.Value.ToLocalTime()) : "-")</td>
                         <td>@((cs.LastMeter.HasValue) ? string.Format("{0:0.0##}", cs.LastMeter.Value) : "-" )</td>
                         <td>@((cs.LastMeterTime.HasValue) ? string.Format("{0:G}", cs.LastMeterTime.Value.ToLocalTime()): "-")</td>
@@ -73,7 +74,11 @@
     </table>
 
     @section scripts {
+        <script src="~/js/autorefresh.js" asp-append-version="true"></script>
         <script>
+            // offline-pl: stan zlaczy odswiezany co 1 s (wstrzymane przy otwartym oknie dialogowym)
+            autoRefresh('#dtChargeTags tbody', 1000);
+
             // values of the database (names, IDs) are inserted as text, never as HTML/JavaScript
             function escapeHtml(text) {
                 return $('<div>').text(text).html();

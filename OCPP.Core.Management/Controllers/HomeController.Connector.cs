@@ -52,7 +52,7 @@ namespace OCPP.Core.Management.Controllers
 
                 Logger.LogTrace("Connector: Loading connectors...");
                 List<ConnectorStatus> dbConnectorStatuses = DbContext.ConnectorStatuses.ToList<ConnectorStatus>();
-                Logger.LogInformation("Connector: Found {0} connectors", dbConnectorStatuses.Count);
+                Logger.LogDebug("Connector: Found {0} connectors", dbConnectorStatuses.Count);
 
                 ConnectorStatus currentConnectorStatus = null;
                 if (!string.IsNullOrEmpty(Id) && !string.IsNullOrEmpty(ConnectorId))
@@ -125,7 +125,7 @@ namespace OCPP.Core.Management.Controllers
                                 }
                                 else
                                 {
-                                    Logger.LogWarning("Connector: No API-Key configured!");
+                                    WarnNoApiKey("Connector"); // offline-pl: only once
                                 }
 
                                 HttpResponseMessage response = httpClient.GetAsync(uri).Result;
@@ -146,24 +146,25 @@ namespace OCPP.Core.Management.Controllers
                                             }
 
                                             csvm.OnlineConnectorStatuses = dictOnlineStatus;
+                                            ServerAnswered("Connector");
                                         }
                                     }
                                     else
                                     {
-                                        Logger.LogError("Connector: Result of status web request is empty");
+                                        LogServerError(null, "Connector: Result of status web request is empty");
                                     }
                                 }
                                 else
                                 {
-                                    Logger.LogError("Connector: Result of status web request => httpStatus={0}", response.StatusCode);
+                                    LogServerError(null, "Connector: Result of status web request => httpStatus={0}", response.StatusCode);
                                 }
                             }
 
-                            Logger.LogInformation("Connector: Result of status web request => Length={0}", onlineStatusList?.Length);
+                            Logger.LogDebug("Connector: Result of status web request => Length={0}", onlineStatusList?.Length);
                         }
                         catch (Exception exp)
                         {
-                            Logger.LogError(exp, "Connector: Error in status web request => {0}", exp.Message);
+                            LogServerError(exp, "Connector: Error in status web request => {0}", exp.Message);
                         }
                     }
                     #endregion

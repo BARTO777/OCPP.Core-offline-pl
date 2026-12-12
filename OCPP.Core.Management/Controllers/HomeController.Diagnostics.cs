@@ -68,7 +68,7 @@ namespace OCPP.Core.Management.Controllers
                         if (!string.IsNullOrWhiteSpace(apiKeyConfig))
                             httpClient.DefaultRequestHeaders.Add("X-API-Key", apiKeyConfig);
                         else
-                            Logger.LogWarning("Diagnostics: No API-Key configured!");
+                            WarnNoApiKey("Diagnostics"); // offline-pl: only once
 
                         HttpResponseMessage response = await httpClient.GetAsync(uri);
                         if (response.StatusCode == HttpStatusCode.OK)
@@ -82,22 +82,23 @@ namespace OCPP.Core.Management.Controllers
                                     foreach (ChargePointStatus cps in onlineList)
                                         dictOnlineStatus.TryAdd(cps.Id, cps);
                                     model.ServerOnline = true;
+                                    ServerAnswered("Diagnostics");
                                 }
                             }
                             else
                             {
-                                Logger.LogError("Diagnostics: Server status response is empty");
+                                LogServerError(null, "Diagnostics: Server status response is empty");
                             }
                         }
                         else
                         {
-                            Logger.LogError("Diagnostics: Server status request returned httpStatus={0}", response.StatusCode);
+                            LogServerError(null, "Diagnostics: Server status request returned httpStatus={0}", response.StatusCode);
                         }
                     }
                 }
                 catch (Exception exp)
                 {
-                    Logger.LogError(exp, "Diagnostics: Error fetching server status => {0}", exp.Message);
+                    LogServerError(exp, "Diagnostics: Error fetching server status => {0}", exp.Message);
                 }
             }
 
@@ -112,7 +113,7 @@ namespace OCPP.Core.Management.Controllers
                     .AsNoTracking()
                     .ToList();
 
-                Logger.LogInformation("Diagnostics: {0} connectors, {1} open transactions, {2} online charge points",
+                Logger.LogDebug("Diagnostics: {0} connectors, {1} open transactions, {2} online charge points",
                     dbConnectors.Count, openTransactions.Count, dictOnlineStatus.Count);
 
                 foreach (ConnectorStatus cs in dbConnectors)

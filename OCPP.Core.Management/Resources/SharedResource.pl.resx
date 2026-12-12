@@ -471,4 +471,19 @@
   <data name="Event_RemoteStartId" xml:space="preserve">
     <value>ID zdalnego startu {0}</value>
   </data>
+  <data name="ConnectorStatus_Available" xml:space="preserve">
+    <value>Dostępne</value>
+  </data>
+  <data name="ConnectorStatus_Occupied" xml:space="preserve">
+    <value>Zajęte</value>
+  </data>
+  <data name="ConnectorStatus_Unavailable" xml:space="preserve">
+    <value>Niedostępne</value>
+  </data>
+  <data name="ConnectorStatus_Faulted" xml:space="preserve">
+    <value>Awaria</value>
+  </data>
+  <data name="ConnectorStatus_Undefined" xml:space="preserve">
+    <value>Nieokreślony</value>
+  </data>
 </root>

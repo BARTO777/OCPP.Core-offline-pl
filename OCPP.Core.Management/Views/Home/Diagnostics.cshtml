@@ -1,12 +1,16 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @model DiagnosticsViewModel
 @inject IViewLocalizer Localizer
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = @Localizer["Title"];
 }
 
 <br />
 <h4>@Localizer["Title"]</h4>
+
+@* offline-pl: everything inside #diagnosticsContent is replaced by the auto refresh *@
+<div id="diagnosticsContent">
 
 @* Summary cards *@
 <div class="row mb-3">
@@ -114,7 +118,7 @@
                                 ConnectorStatusEnum.Faulted    => "badge-danger",
                                 _                              => "badge-secondary"
                             };
-                            <span class="badge @liveStatusClass">@row.LiveStatus.Value.ToString()</span>
+                            <span class="badge @liveStatusClass">@ConnectorStatusDisplay.Text(row.LiveStatus.Value, SharedLocalizer)</span>
                         }
                         else if (!row.ChargePointOnline)
                         {
@@ -128,7 +132,7 @@
                     <td>
                         @if (!string.IsNullOrEmpty(row.DbStatus))
                         {
-                            @row.DbStatus
+                            @ConnectorStatusDisplay.Text(row.DbStatus, SharedLocalizer)
                             if (row.DbStatusTime.HasValue)
                             {
                                 <br /><small class="text-muted">@string.Format("{0:G}", row.DbStatusTime.Value.ToLocalTime())</small>
@@ -209,4 +213,13 @@
 else
 {
     <p class="text-muted">@Localizer["NoConnectors"]</p>
+}
+</div>
+
+@section Scripts {
+    <script src="~/js/autorefresh.js" asp-append-version="true"></script>
+    <script>
+        // offline-pl: diagnostyka odswiezana co 1 s
+        autoRefresh('#diagnosticsContent', 1000);
+    </script>
 }

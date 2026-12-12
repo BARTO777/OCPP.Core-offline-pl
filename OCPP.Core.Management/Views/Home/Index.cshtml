@@ -115,30 +115,9 @@
 }
 
 @section Scripts {
+    <script src="~/js/autorefresh.js" asp-append-version="true"></script>
     <script>
-        // Automatyczne odswiezanie kafelkow (i komunikatu o bledzie serwera) co 1 s (bez przeladowania calej strony)
-        (function () {
-            var intervalMs = 1000;
-            var busy = false; // nie wysylaj nowego zapytania, dopoki poprzednie trwa
-            function refreshTiles() {
-                if (document.hidden || busy) return; // karta w tle - nie odpytuj
-                busy = true;
-                fetch(window.location.href, { credentials: 'same-origin', cache: 'no-store' })
-                    .then(function (r) {
-                        if (!r.ok || r.redirected) throw new Error('skip'); // np. wygasla sesja -> strona logowania
-                        return r.text();
-                    })
-                    .then(function (html) {
-                        var doc = new DOMParser().parseFromString(html, 'text/html');
-                        var fresh = doc.querySelector('#overviewContent');
-                        var current = document.querySelector('#overviewContent');
-                        if (fresh && current) current.innerHTML = fresh.innerHTML;
-                    })
-                    .catch(function () { /* blad sieci - sprobuj przy nastepnym cyklu */ })
-                    .then(function () { busy = false; });
-            }
-            setInterval(refreshTiles, intervalMs);
-            document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshTiles(); });
-        })();
+        // Automatyczne odswiezanie kafelkow (i komunikatu o bledzie serwera) co 1 s
+        autoRefresh('#overviewContent', 1000);
     </script>
 }

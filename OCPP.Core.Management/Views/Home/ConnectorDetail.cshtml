@@ -1,6 +1,7 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Localization
 @model ConnectorStatusViewModel
 @inject IViewLocalizer Localizer
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = @Localizer["Title"];
 }
@@ -62,7 +63,7 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="form-group">
-                        <input type="text" readonly class="form-control" id="LastStatusRO" name="LastStatusRO" value="@Model.LastStatus">
+                        <input type="text" readonly class="form-control" id="LastStatusRO" name="LastStatusRO" value="@ConnectorStatusDisplay.Text(Model.LastStatus, SharedLocalizer)">
                     </div>
                 </div>
             </div>
