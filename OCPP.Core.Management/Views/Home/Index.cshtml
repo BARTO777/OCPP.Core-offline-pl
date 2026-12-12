@@ -54,7 +54,9 @@
             bool offlineCharging = false;
             if (!cpvm.Online && connectionStateKnown)
             {
-                cpIcon = "fa-unlink";
+                // charge point offline: the footer already shows the crossed-out link => neutral station icon;
+                // OCPP server not reachable: no footer => crossed-out link in the header
+                cpIcon = Model.ServerConnection ? "fa-charging-station" : "fa-unlink";
                 cpColor = "unavailableColor";
                 cpTitle = Localizer["Offline"].Value;
                 offlineCharging = !string.IsNullOrEmpty(chargeTime);
