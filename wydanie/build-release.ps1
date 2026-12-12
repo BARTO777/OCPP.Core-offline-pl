@@ -81,7 +81,8 @@ New-Item -ItemType Directory -Path $sqlite -Force | Out-Null
 Copy-Item (Join-Path $repo "SQLite/OCPP.Core.sqlite") $sqlite
 Copy-Item (Join-Path $repo "Simulators") (Join-Path $stage "Simulators") -Recurse
 Copy-Item (Join-Path $repo "LICENSE") $stage
-Copy-Item (Join-Path $repo "README-offline-pl.md") $stage
+# in the package simply README.md (in the repository README.md is the original description of the author)
+Copy-Item (Join-Path $repo "README-offline-pl.md") (Join-Path $stage "README.md")
 
 Write-Host "=== ZIP ==="
 Add-Type -AssemblyName System.IO.Compression.FileSystem
