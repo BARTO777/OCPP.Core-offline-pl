@@ -13,6 +13,8 @@
 @{
     ViewData["Title"] = Localizer["Title"];
     DateTime dtNow = DateTime.Now;
+    // offline-pl: weeks from Monday to Sunday (ISO 8601) => Monday of the current week
+    DateTime lastMonday = dtNow.Date.AddDays(-(((int)dtNow.DayOfWeek + 6) % 7));
 }
 
 <h1>@ViewData["Title"]</h1>
@@ -25,7 +27,7 @@
                 <a href="@Url.Action("ChargeReport", new { startDate = dtNow.ToString("yyyy-01-01"), stopDate = dtNow.ToString("yyyy-MM-dd") })" class="btn btn-secondary">@Localizer["YearToDate"]</a>
                 <a href="@Url.Action("ChargeReport", new { startDate = dtNow.AddYears(-1).ToString("yyyy-01-01"), stopDate = dtNow.AddYears(-1).ToString("yyyy-12-31") })" class="btn btn-secondary">@Localizer["PreviousYear"]</a>
                 <a href="@Url.Action("ChargeReport", new { startDate = dtNow.AddMonths(-1).ToString("yyyy-MM-01"), stopDate = new DateTime(dtNow.Year, dtNow.Month, 1).AddDays(-1).ToString("yyyy-MM-dd") })" class="btn btn-secondary">@Localizer["PreviousMonth"]</a>
-                <a href="@Url.Action("ChargeReport", new { startDate = dtNow.AddDays(-(int)dtNow.DayOfWeek - 7).ToString("yyyy-MM-dd"), stopDate = dtNow.AddDays(-(int)dtNow.DayOfWeek).AddDays(-1).ToString("yyyy-MM-dd") })" class="btn btn-secondary">@Localizer["PreviousWeek"]</a>
+                <a href="@Url.Action("ChargeReport", new { startDate = lastMonday.AddDays(-7).ToString("yyyy-MM-dd"), stopDate = lastMonday.AddDays(-1).ToString("yyyy-MM-dd") })" class="btn btn-secondary">@Localizer["PreviousWeek"]</a>
             </div>
         </div>
 

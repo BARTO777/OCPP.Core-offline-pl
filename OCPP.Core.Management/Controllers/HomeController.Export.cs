@@ -75,7 +75,7 @@ namespace OCPP.Core.Management.Controllers
                 }
 
                 memoryStream.Position = 0;
-                return File(memoryStream.ToArray(), "text/csv", $"Transactions_{SanitizeFileName(tlvm.CurrentConnectorName)}.csv");
+                return File(memoryStream.ToArray(), "text/csv", $"Transactions_{SanitizeFileName(tlvm.CurrentConnectorName)}_{ExportPeriod(tlvm.Timespan)}.csv");
             }
             catch (Exception exp)
             {
@@ -96,13 +96,22 @@ namespace OCPP.Core.Management.Controllers
                 workbook.SaveAs(memoryStream);
                 memoryStream.Position = 0;
 
-                return File(memoryStream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", $"Transactions_{SanitizeFileName(tlvm.CurrentConnectorName)}.xlsx");
+                return File(memoryStream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", $"Transactions_{SanitizeFileName(tlvm.CurrentConnectorName)}_{ExportPeriod(tlvm.Timespan)}.xlsx");
             }
             catch (Exception exp)
             {
                 Logger.LogError(exp, "Export XLSX: Error loading data from database");
                 return StatusCode(500, "Internal server error");
             }
+        }
+
+        /// <summary>
+        /// offline-pl: period of the export for the file name (last 30/90/365 days until today)
+        /// </summary>
+        private static string ExportPeriod(int timespan)
+        {
+            int days = timespan switch { 2 => 90, 3 => 365, _ => 30 };
+            return $"{DateTime.Now.AddDays(-1 * days):yyyy-MM-dd}_{DateTime.Now:yyyy-MM-dd}";
         }
 
         private TransactionListViewModel LoadTransactionListViewModel(string Id, string ConnectorId)
