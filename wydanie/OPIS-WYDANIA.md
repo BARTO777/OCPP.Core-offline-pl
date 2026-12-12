@@ -14,7 +14,8 @@ OCPP.Core prepared for networks **without internet access** (e.g. isolated OT ne
 - `OCPP.Core.Server` – OCPP server (port 8081),
 - `OCPP.Core.Management` – web management UI (port 8082),
 - `SQLite` – empty database, already activated in `appsettings.json` of both programs,
-- `Simulators` – charge point simulators for testing.
+- `Simulators` – charge point simulators for testing,
+- `README.md` – description of the changes compared to the original.
 
 First start: see "Quick run with published release" in [Installation.md](https://github.com/BARTO777/OCPP.Core-offline-pl/blob/offline-pl/Installation.md#quick-run-with-published-release) – the SQLite connection is already activated, so start `OCPP.Core.Server.exe` and `OCPP.Core.Management.exe` from their folders and open http://localhost:8082.
 
@@ -25,7 +26,7 @@ The `.sha256` file contains the checksum of the ZIP. Check it in PowerShell:
 Get-FileHash .\OCPP.Core.<version>.Offline.win-x64.SelfContained.zip -Algorithm SHA256
 ```
 
-Details: `README-offline-pl.md`. License GPL-3.0, source code in this repository.
+Details: `README.md` in the package (`README-offline-pl.md` in this repository). License GPL-3.0, source code in this repository.
 
 ---
 
@@ -45,7 +46,8 @@ OCPP.Core przygotowany do pracy **bez dostępu do internetu** (np. izolowana sie
 - `OCPP.Core.Server` – serwer OCPP (port 8081),
 - `OCPP.Core.Management` – panel WWW (port 8082),
 - `SQLite` – pusta baza danych, już włączona w `appsettings.json` obu programów,
-- `Simulators` – symulatory stacji do testów.
+- `Simulators` – symulatory stacji do testów,
+- `README.md` – opis zmian względem oryginału.
 
 Pierwsze uruchomienie: rozdział „Quick run with published release” w [Installation.md](https://github.com/BARTO777/OCPP.Core-offline-pl/blob/offline-pl/Installation.md#quick-run-with-published-release) – połączenie z SQLite jest już włączone, więc wystarczy uruchomić `OCPP.Core.Server.exe` i `OCPP.Core.Management.exe` z ich folderów i otworzyć http://localhost:8082.
 
@@ -56,4 +58,4 @@ Plik `.sha256` zawiera sumę kontrolną ZIP-a. Sprawdzenie w PowerShell:
 Get-FileHash .\OCPP.Core.<wersja>.Offline.win-x64.SelfContained.zip -Algorithm SHA256
 ```
 
-Szczegóły: `README-offline-pl.md`. Licencja GPL-3.0, kod źródłowy w tym repozytorium.
+Szczegóły: `README.md` w paczce (`README-offline-pl.md` w tym repozytorium). Licencja GPL-3.0, kod źródłowy w tym repozytorium.
