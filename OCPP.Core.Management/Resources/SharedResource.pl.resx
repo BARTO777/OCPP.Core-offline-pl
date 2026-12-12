@@ -373,7 +373,7 @@
     <value>nieprawidłowa odpowiedź</value>
   </data>
   <data name="Result_Answered" xml:space="preserve">
-    <value>odpowiedziano</value>
+    <value>otrzymano odpowiedź</value>
   </data>
   <data name="Event_SecurityEvent" xml:space="preserve">
     <value>Zdarzenie bezpieczeństwa: {0}</value>
