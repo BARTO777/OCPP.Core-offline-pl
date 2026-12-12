@@ -166,7 +166,7 @@
     <value>Offline</value>
   </data>
   <data name="StatusUndefined" xml:space="preserve">
-    <value>Nieokreślony</value>
+    <value>Nieznany</value>
   </data>
   <data name="AnomalyHint" xml:space="preserve">
     <value>To złącze ma problem wymagający uwagi</value>
