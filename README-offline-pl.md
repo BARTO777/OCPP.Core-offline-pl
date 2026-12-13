@@ -13,8 +13,16 @@ Branch `offline-pl` is [OCPP.Core](https://github.com/dallmann-consulting/OCPP.C
 4. **Simulator fixes** – `Simulators/simple simulator1.6_multi_connector.html`: meter start/stop from the input field, stopping a transaction answered with `Invalid`, RemoteStopTransaction and MeterValues with the right transaction ID.
 5. **Ready-to-run Windows release** – the release packages include the .NET 10 runtime (self-contained, no .NET installation needed on the target computer) and have the SQLite connection already activated in `appsettings.json` of both programs (script `wydanie/build-release.ps1`, source code unchanged).
 6. **Charge report for billing** – a transaction is counted in the period in which it was finished (in the original a charging over midnight at the end of a period was missing in both reports, and a running transaction was counted with 0 kWh and never again); "Previous week" is Monday–Sunday; the export file names contain the period (e.g. `ChargeReport_2026-11-01_2026-11-30.xlsx`); the report is in the top bar for every logged-in user (in the original only in the admin menu).
+7. **Windows service** – the server and the management can run as Windows services (`UseWindowsService`, package `Microsoft.Extensions.Hosting.WindowsServices`): they start with the system without a login, and Windows restarts them after a failure. Started as a service, the program uses its own directory as the working directory, so `appsettings.json` and relative paths work as with a manual start. Without effect when started manually (console) or on Linux. Example (PowerShell as administrator, adjust the path; the same for `OCPP.Core.Management`):
+   ```
+   New-Service -Name "OCPP.Core.Server" -BinaryPathName "C:\OCPP.Core\OCPP.Core.Server\OCPP.Core.Server.exe" -StartupType Automatic
+   sc.exe failure "OCPP.Core.Server" reset= 86400 actions= restart/60000/restart/60000/restart/60000
+   sc.exe failureflag "OCPP.Core.Server" 1
+   Start-Service "OCPP.Core.Server"
+   ```
+   A service has no console window: for a log file add a `File` sink to the `Serilog` section of `appsettings.json`.
 
-The OCPP server (OCPP.Core.Server) is unchanged.
+Apart from the Windows service support and the startup messages, the OCPP server (OCPP.Core.Server) is unchanged.
 
 **Download:** ready-to-run Windows packages (self-contained, no .NET installation needed) are on the [Releases](https://github.com/BARTO777/OCPP.Core-offline-pl/releases) page, tagged `V<original version>-PL.<n>`, e.g. `V1.9.0-PL.1`. They are built by the GitHub Actions workflow `.github/workflows/release-offline-pl.yml` (Actions → "Wydanie offline-pl" → Run workflow); the same package can be built locally with `.\wydanie\build-release.ps1 -Version V1.9.0-PL.1`.
 
@@ -42,6 +50,7 @@ Gałąź `offline-pl` to OCPP.Core ze zmianami:
 4. **Poprawki symulatora** OCPP 1.6 z dwoma złączami.
 5. **Gotowa paczka dla Windows** – wydania zawierają wbudowane środowisko .NET 10 (self-contained, na komputerze docelowym nie trzeba instalować .NET) i mają już włączone połączenie z SQLite w `appsettings.json` obu programów (skrypt `wydanie/build-release.ps1`, kod źródłowy bez zmian).
 6. **Raport ładowania do rozliczeń** – transakcja jest liczona w okresie, w którym się zakończyła (w oryginale ładowanie przez północ na przełomie okresu nie trafiało do żadnego raportu, a trwające było liczone z 0 kWh i już nigdy więcej); „Poprzedni tydzień” to poniedziałek–niedziela; nazwy plików eksportu zawierają okres (np. `ChargeReport_2026-11-01_2026-11-30.xlsx`); raport jest w górnym pasku dla każdego zalogowanego użytkownika (w oryginale tylko w menu administratora).
+7. **Usługa Windows** – serwer i panel mogą działać jako usługi Windows: startują razem z systemem bez logowania, a Windows uruchamia je ponownie po awarii. Jako usługa program używa własnego katalogu jako katalogu roboczego, więc `appsettings.json` i ścieżki względne działają jak przy ręcznym uruchomieniu. Przy uruchomieniu ręcznym (okno konsoli) nic się nie zmienia. Polecenia rejestracji – jak w części angielskiej.
 
 **Pobieranie:** gotowe paczki dla Windows (z wbudowanym .NET, bez instalacji) są na stronie [Releases](https://github.com/BARTO777/OCPP.Core-offline-pl/releases), z tagami `V<wersja oryginału>-PL.<n>`, np. `V1.9.0-PL.1`. Buduje je workflow GitHub Actions (Actions → „Wydanie offline-pl” → Run workflow); tę samą paczkę można zbudować lokalnie: `.\wydanie\build-release.ps1 -Version V1.9.0-PL.1`.
 
