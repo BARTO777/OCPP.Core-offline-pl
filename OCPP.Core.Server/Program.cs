@@ -19,9 +19,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Hosting.WindowsServices;
 using Microsoft.Extensions.Logging;
 using Serilog;
 using OCPP.Core.Database;
@@ -34,6 +36,13 @@ namespace OCPP.Core.Server
 
         public static void Main(string[] args)
         {
+            // offline-pl: started as a Windows service the working directory is C:\Windows\System32
+            // => use the program directory (appsettings.json and relative paths as with a manual start)
+            if (WindowsServiceHelpers.IsWindowsService())
+            {
+                Directory.SetCurrentDirectory(AppContext.BaseDirectory);
+            }
+
             _configuration = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json", optional: false)
                 .AddEnvironmentVariables()
@@ -44,6 +53,9 @@ namespace OCPP.Core.Server
 
         public static IHostBuilder CreateHostBuilder(string[] args) =>
             Host.CreateDefaultBuilder(args)
+                // offline-pl: can run as a Windows service (start with the system, restart after a failure);
+                // without effect when started manually or on Linux
+                .UseWindowsService()
                 .UseSerilog((ctx, config) => config
                     .ReadFrom.Configuration(ctx.Configuration)
                     .Enrich.FromLogContext()
